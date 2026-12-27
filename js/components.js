@@ -298,7 +298,7 @@ window.PSD_COMPONENTS = (() => {
 
           <div class="modal-specs">
             <div>
-              <p class="modal-spec__label">参考価格</p>
+              <p class="modal-spec__label">販売価格</p>
               <p class="modal-spec__val">${escapeHtml(item.price)}</p>
             </div>
             <div>
