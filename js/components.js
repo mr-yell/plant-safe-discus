@@ -1,7 +1,7 @@
 /**
  * ==========================================================================
  * Plant Safe Discus — コンポーネント描画モジュール
- * すみだ水族館（写真リボン）× よなよなの里（2px枠・イエロータグ・右下>角カード）
+ * 3ページ構成（TOP / ラインナップ・図鑑 / 法人・業者様）共通描画
  * ==========================================================================
  */
 
@@ -26,8 +26,7 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 0. すみだ水族館風「わたしたちの想い」下部の水平ディスカス写真リボン
-   * 12品種を2セット並べてシームレスに緩やかスクロール（クリックで詳細モーダル）
+   * 0. 水平ディスカス写真リボン（クリックで詳細モーダル）
    */
   function renderDiscusRibbon(items, onSelect) {
     const track = document.getElementById("discus-ribbon");
@@ -67,7 +66,85 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 1. ディスカス図鑑（よなよなの里風 2px黒枠＋右上イエロータグ＋右下四分円>）
+   * カードHTML生成（TOPピックアップ・図鑑ページ共通）
+   */
+  function buildDiscusCardHtml(item, idx) {
+    const delay = (idx * 0.05).toFixed(2);
+    // 右上オレンジバッジは「初心者おすすめ」個体のみ表示
+    const beginnerBadgeHtml = item.beginner
+      ? '<span class="craft-card__pill">初心者おすすめ</span>'
+      : "";
+
+    return `
+      <article
+        class="craft-card"
+        tabindex="0"
+        role="button"
+        data-discus-id="${escapeHtml(item.id)}"
+        data-reveal
+        style="--reveal-delay: ${delay}s;"
+      >
+        ${beginnerBadgeHtml}
+        <div class="craft-card__media">
+          <img
+            src="${safeImageUrl(item.image)}"
+            alt="${escapeHtml(item.name)}（${escapeHtml(item.enName)}）"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="craft-card__body">
+          <span class="craft-card__no">No.${escapeHtml(item.no)} / ${escapeHtml(item.categoryLabel)}</span>
+          <h3 class="craft-card__name">${escapeHtml(item.name)}</h3>
+          <p class="craft-card__en">${escapeHtml(item.enName)}</p>
+          <p class="craft-card__catch">${escapeHtml(item.catch)}</p>
+          <p class="craft-card__price">${escapeHtml(item.price)} <small class="craft-card__size">/ ${escapeHtml(item.size)}</small></p>
+        </div>
+        <span class="craft-corner" aria-hidden="true">
+          <i data-lucide="chevron-right"></i>
+        </span>
+      </article>
+    `;
+  }
+
+  function bindDiscusCardEvents(container, items, onSelect) {
+    container.querySelectorAll("[data-discus-id]").forEach((card) => {
+      const openHandler = () => {
+        const id = card.getAttribute("data-discus-id");
+        const found = items.find((d) => d.id === id);
+        if (found) onSelect(found);
+      };
+      card.addEventListener("click", openHandler);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openHandler();
+        }
+      });
+    });
+  }
+
+  /**
+   * 1A. TOPページ用：人気・初心者おすすめディスカス（代表的な3〜4品種ピックアップ）
+   */
+  function renderHomePickup(items, options) {
+    const { onSelect, observeElements } = options;
+    const gridEl = document.getElementById("home-pickup-grid");
+    if (!gridEl) return;
+
+    const pickups = items.filter((d) => d.pickupHome);
+    const displayList = pickups.length ? pickups : items.slice(0, 4);
+
+    gridEl.innerHTML = displayList.map((item, idx) => buildDiscusCardHtml(item, idx)).join("");
+    bindDiscusCardEvents(gridEl, displayList, onSelect);
+    refreshIcons();
+    if (typeof observeElements === "function") {
+      observeElements(gridEl.querySelectorAll("[data-reveal]"));
+    }
+  }
+
+  /**
+   * 1B. ラインナップ・図鑑ページ用：全品種一覧（フィルター連動）
    */
   function renderDiscusCatalog(items, options) {
     const { showFeatured, onSelect, observeElements } = options;
@@ -117,7 +194,7 @@ window.PSD_COMPONENTS = (() => {
             <p class="craft-card__catch" style="font-size: 0.93rem;">${escapeHtml(pickup.description)}</p>
             <p class="hand-note" style="color: var(--brand-green);">「${escapeHtml(pickup.anacharisNote)}」</p>
             <p class="craft-card__price" style="font-size: 1.2rem;">
-              ${escapeHtml(pickup.price)} <small style="font-size:0.82rem;font-weight:500;color:var(--ink-muted);">/ ${escapeHtml(pickup.size)}</small>
+              ${escapeHtml(pickup.price)} <small class="craft-card__size">/ ${escapeHtml(pickup.size)}</small>
             </p>
           </div>
           <span class="craft-corner" aria-hidden="true">
@@ -129,69 +206,18 @@ window.PSD_COMPONENTS = (() => {
       featuredEl.innerHTML = "";
     }
 
-    gridEl.innerHTML = listItems
-      .map((item, idx) => {
-        const delay = (idx * 0.06).toFixed(2);
-        // 右上オレンジバッジは「初心者おすすめ」の個体だけに表示（本文カテゴリー表記との重複を解消）
-        const beginnerBadgeHtml = item.beginner
-          ? '<span class="craft-card__pill">初心者おすすめ</span>'
-          : "";
-        return `
-          <article
-            class="craft-card"
-            tabindex="0"
-            role="button"
-            data-discus-id="${escapeHtml(item.id)}"
-            data-reveal
-            style="--reveal-delay: ${delay}s;"
-          >
-            ${beginnerBadgeHtml}
-            <div class="craft-card__media">
-              <img
-                src="${safeImageUrl(item.image)}"
-                alt="${escapeHtml(item.name)}（${escapeHtml(item.enName)}）"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <div class="craft-card__body">
-              <span class="craft-card__no">No.${escapeHtml(item.no)} / ${escapeHtml(item.categoryLabel)}</span>
-              <h3 class="craft-card__name">${escapeHtml(item.name)}</h3>
-              <p class="craft-card__en">${escapeHtml(item.enName)}</p>
-              <p class="craft-card__catch">${escapeHtml(item.catch)}</p>
-              <p class="craft-card__price">${escapeHtml(item.price)}</p>
-            </div>
-            <span class="craft-corner" aria-hidden="true">
-              <i data-lucide="chevron-right"></i>
-            </span>
-          </article>
-        `;
-      })
-      .join("");
+    gridEl.innerHTML = listItems.map((item, idx) => buildDiscusCardHtml(item, idx)).join("");
 
-    document.querySelectorAll("[data-discus-id]").forEach((card) => {
-      const openHandler = () => {
-        const id = card.getAttribute("data-discus-id");
-        const found = items.find((d) => d.id === id);
-        if (found) onSelect(found);
-      };
-      card.addEventListener("click", openHandler);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openHandler();
-        }
-      });
-    });
-
+    const catalogRoot = document.getElementById("discus") || document;
+    bindDiscusCardEvents(catalogRoot, items, onSelect);
     refreshIcons();
     if (typeof observeElements === "function") {
-      observeElements(document.querySelectorAll("#discus [data-reveal]"));
+      observeElements(catalogRoot.querySelectorAll("[data-reveal]"));
     }
   }
 
   /**
-   * 2. ディスカス詳細モーダルHTML
+   * 2. ディスカス詳細モーダルHTML（購入ボタンを明確に配置）
    */
   function buildDiscusModalHtml(item, shopifyBaseUrl) {
     const base = shopifyBaseUrl.replace(/\/+$/, "");
@@ -213,7 +239,7 @@ window.PSD_COMPONENTS = (() => {
             ${item.beginner ? '<span style="padding:2px 10px;border-radius:999px;background:var(--bg-water);font-size:0.78rem;font-weight:700;color:var(--brand-green);">初心者おすすめ</span>' : ""}
           </div>
           <div>
-            <h3 class="craft-card__name" style="font-size: 1.5rem; margin-top: 0;">${escapeHtml(item.name)}</h3>
+            <h3 class="craft-card__name" style="font-size: 1.48rem; margin-top: 0;">${escapeHtml(item.name)}</h3>
             <p class="craft-card__en">${escapeHtml(item.enName)}</p>
           </div>
           <p style="font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.85;">
@@ -235,7 +261,7 @@ window.PSD_COMPONENTS = (() => {
             </div>
             <div>
               <p class="modal-spec__label">育成環境</p>
-              <p class="modal-spec__val">植物濾過システムで育成</p>
+              <p class="modal-spec__val">上部植物濾過×ベアタンク</p>
             </div>
           </div>
 
@@ -243,12 +269,13 @@ window.PSD_COMPONENTS = (() => {
             特徴メモ：${escapeHtml(item.anacharisNote)}
           </div>
 
-          <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 8px;">
-            <a class="wave-btn" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">
+          <div class="modal-cta-stack">
+            <a class="wave-btn modal-buy-btn" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">
               <i data-lucide="shopping-bag" aria-hidden="true"></i>
-              <span>オンラインストアでこの品種を見る</span>
+              <span>オンラインストアで見る（購入）</span>
               <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
             </a>
+            <p class="modal-buy-note">※最新の在庫状況・お届けサイズ・発送予定日はオンラインストアでご確認いただけます。</p>
           </div>
         </div>
       </div>
@@ -258,11 +285,13 @@ window.PSD_COMPONENTS = (() => {
   /**
    * 3. YouTube水族館コーナー描画
    */
-  function renderYouTubeSection(videos, channelUrl) {
+  function renderYouTubeSection(videos, channelUrl, options = {}) {
     const gridEl = document.getElementById("youtube-grid");
-    if (!gridEl) return;
+    if (!gridEl || !Array.isArray(videos)) return;
 
-    gridEl.innerHTML = videos
+    const list = options.limit ? videos.slice(0, options.limit) : videos;
+
+    gridEl.innerHTML = list
       .map((video, idx) => {
         const delay = (idx * 0.08).toFixed(2);
         return `
@@ -294,7 +323,7 @@ window.PSD_COMPONENTS = (() => {
       })
       .join("");
 
-    videos.forEach((video) => {
+    list.forEach((video) => {
       const thumb = gridEl.querySelector(`[data-yt-card="${video.id}"]`);
       if (!thumb) return;
 
@@ -326,61 +355,7 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 4. コミュニティ・読み物セクション描画
-   */
-  function renderCommunitySection(posts, snapshots) {
-    const journalEl = document.getElementById("journal-list");
-    const galleryEl = document.getElementById("community-gallery");
-
-    if (journalEl) {
-      journalEl.innerHTML = posts
-        .map(
-          (post) => `
-            <article class="journal-card journal-card--upcoming" aria-disabled="true">
-              <div class="journal-card__meta">
-                <span class="journal-card__cat">${escapeHtml(post.category)}</span>
-                <span class="journal-card__date">${escapeHtml(post.date)}</span>
-              </div>
-              <h4 class="journal-card__title">${escapeHtml(post.title)}</h4>
-              <p class="journal-card__excerpt">${escapeHtml(post.excerpt)}</p>
-            </article>
-          `
-        )
-        .join("");
-    }
-
-    if (galleryEl) {
-      galleryEl.innerHTML = snapshots
-        .map(
-          (snap) => `
-            <figure class="polaroid-card">
-              <div class="polaroid-photo">
-                <img
-                  src="${safeImageUrl(snap.image)}"
-                  alt="${escapeHtml(snap.tag)}の投稿サンプル"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <figcaption class="polaroid-caption">
-                「${escapeHtml(snap.handwritten)}」
-              </figcaption>
-              <div class="polaroid-author">
-                <span>${escapeHtml(snap.author)}</span>
-                <span>#${escapeHtml(snap.tag)}</span>
-              </div>
-            </figure>
-          `
-        )
-        .join("");
-    }
-
-    refreshIcons();
-  }
-
-  /**
-   * 5. よくある質問（FAQ）アコーディオン描画
-   * ※config.js の faqList から自動生成（後から文言・項目の追加差し替えが容易）
+   * 4. よくある質問（FAQ）アコーディオン描画
    */
   function renderFaqSection(faqItems) {
     const listEl = document.getElementById("faq-list");
@@ -411,7 +386,7 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 6. 特商法表記・プライバシーポリシーモーダル
+   * 5. 特商法表記・プライバシーポリシーモーダル
    */
   function buildLegalModalHtml(type, brand) {
     if (type === "tokushoho") {
@@ -428,18 +403,18 @@ window.PSD_COMPONENTS = (() => {
     return `
       <div class="modal-legal">
         <h3>プライバシーポリシー（準備中）</h3>
-        <p>${escapeHtml(brand.name)} は、お問い合わせや今後のコミュニティ機能・ストア運営においてお預かりする個人情報を適切に管理し、ご本人の同意なく第三者へ提供いたしません。</p>
-        <p>正式公開時には、利用目的および Cloudflare / Shopify 利用に伴うデータ取り扱い方針を掲載いたします。</p>
+        <p>${escapeHtml(brand.name)} は、お問い合わせや今後のオンラインストア運営・関連サービスにおいてお預かりする個人情報を適切に管理し、ご本人の同意なく第三者へ提供いたしません。</p>
+        <p>正式公開時には、個人情報の利用目的および取り扱い方針の詳細を掲載いたします。</p>
       </div>
     `;
   }
 
   return {
     renderDiscusRibbon,
+    renderHomePickup,
     renderDiscusCatalog,
     buildDiscusModalHtml,
     renderYouTubeSection,
-    renderCommunitySection,
     renderFaqSection,
     buildLegalModalHtml,
     refreshIcons

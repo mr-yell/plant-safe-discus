@@ -2,9 +2,9 @@
  * ==========================================================================
  * Plant Safe Discus — サイト設定・コンテンツデータ定義
  * --------------------------------------------------------------------------
- * URL・価格・ディスカス品種データ・YouTube動画・記事枠を1箇所に集約しています。
- * 将来 Cloudflare D1 / Workers の API へ移行する際は、このファイル内の
- * 静的配列を fetch('/api/...') に差し替えるだけで各セクションへ反映できます。
+ * 外部URL・価格・ディスカス品種データ・YouTube動画・FAQを1箇所に集約しています。
+ * 本番公開やドメイン移行、Shopify / Googleフォーム連携の際は、
+ * 原則このファイルの links を書き換えるだけで全3ページに反映されます。
  * ==========================================================================
  */
 
@@ -14,27 +14,25 @@ window.PSD_CONFIG = {
     name: "Plant Safe Discus",
     subName: "プラントセーフ ディスカス",
     operator: "YouTube水族館",
-    tagline: "熱帯魚の王様と、もっと気軽に出会おう。",
+    tagline: "ディスカスをもっと身近に、もっと自由に。",
     contactEmail: "info@plantsafediscus.example"
   },
 
-  // 外部リンク集（本番公開時にここを書き換えるだけで全ボタンに反映されます）
+  // 外部リンク集（ここを書き換えるだけで全ページのボタン・リンクに一括反映されます）
   links: {
-    // オンラインストアURL（本番公開時にここを書き換えるだけで全ボタンに反映されます）
+    // オンラインストアURL（Shopify 正式オープン時に差し替え）
     shopifyStore: "https://plantsafediscus.myshopify.com/",
     shopifyCollection: "https://plantsafediscus.myshopify.com/collections/discus",
-    // 自作ディスカス飼育体験アプリ『はじめてのディスカス』（実URL）
-    // ※現在のホスティング先（chatgpt.site）は iframe 埋め込み制限があるため、
-    //   実画面プレビュー＋クリック起動で表示しています。
-    //   今後 Cloudflare Pages 等へアプリを移行したら gameEmbedUrl にURLを入れるだけで自動 iframe 埋め込みになります。
+    // 自作ディスカス飼育体験アプリ『はじめてのディスカス』
+    // ※将来 iframe 埋め込み対応先へ移行した場合は gameEmbedUrl へURLを設定可能
     gameApp: "https://discus-life-chapter-one.roanchestnut2.chatgpt.site/",
     gameEmbedUrl: "",
-    // YouTube水族館 公式チャンネル（実URL）
+    // YouTube水族館 公式チャンネル
     youtubeChannel: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0",
     youtubeSubscribe: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?sub_confirmation=1",
-    // 法人・業者様向けお問い合わせフォーム（Googleフォーム等の仮URL）
+    // 法人・業者様向けお問い合わせフォーム（Googleフォーム等の正式URLへ差し替え）
     b2bForm: "https://forms.gle/example-plantsafediscus-b2b",
-    // 一般お問い合わせ・SNS（仮URL）
+    // 個人のお客様向けご相談フォーム（Googleフォーム等の正式URLへ差し替え）
     contactForm: "https://forms.gle/example-plantsafediscus-contact",
     social: {
       youtube: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0",
@@ -44,7 +42,7 @@ window.PSD_CONFIG = {
     }
   },
 
-  // 画像パス定義（psd_hp/images/ の元ファイル名をそのまま参照 + 切り出したYouTubeアイコン）
+  // 画像パス定義（すべて相対パスで管理）
   images: {
     heroTank: "./images/hero-youtube-tank.jpg",
     storyAnacharis: "./images/Image 10.jpeg",
@@ -53,8 +51,7 @@ window.PSD_CONFIG = {
     youtubeIcon: "./images/youtube-channel-icon.png"
   },
 
-  // ディスカス定番12品種データ
-  // ※将来 Cloudflare D1 の products テーブルから取得する構造に合わせています
+  // ディスカス品種データ（品種件数は配列の長さから自動計算されます）
   discusList: [
     {
       id: "blue-diamond",
@@ -65,6 +62,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ブルー系",
       beginner: true,
       featured: true,
+      pickupHome: true,
       price: "¥4,400〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 12.jpeg",
@@ -84,6 +82,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ブルー系",
       beginner: true,
       featured: false,
+      pickupHome: true,
       price: "¥3,980〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 13.jpeg",
@@ -103,6 +102,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ピジョン・模様系",
       beginner: true,
       featured: false,
+      pickupHome: true,
       price: "¥4,200〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 11.jpeg",
@@ -122,6 +122,7 @@ window.PSD_CONFIG = {
       categoryLabel: "レッド系",
       beginner: true,
       featured: false,
+      pickupHome: true,
       price: "¥4,600〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 9.jpeg",
@@ -141,6 +142,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ピジョン・模様系",
       beginner: false,
       featured: false,
+      pickupHome: false,
       price: "¥5,800〜",
       size: "約 7〜8cm（若魚）",
       image: "./images/Image 8.jpeg",
@@ -160,6 +162,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ブルー系",
       beginner: false,
       featured: false,
+      pickupHome: false,
       price: "¥5,200〜",
       size: "約 6〜8cm（若魚）",
       image: "./images/Image 7.jpeg",
@@ -179,6 +182,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ブルー系",
       beginner: true,
       featured: false,
+      pickupHome: false,
       price: "¥4,200〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 4.jpeg",
@@ -186,7 +190,7 @@ window.PSD_CONFIG = {
       description:
         "ブルーダイヤモンドよりも少し深く渋みのある青色が特徴。うっすらと浮かぶ縦縞が自然味を感じさせ、落ち着いたトーンのアクアリウムにすっと馴染みます。",
       waterTemp: "28〜30℃",
-      anacharisNote: "静かな森の水辺のような雰囲気をつくる一匹",
+      anacharisNote: "落ち着いた色合いで黒背景ベアタンクにもよく馴染む",
       shopifyPath: "products/cobalt-blue"
     },
     {
@@ -198,6 +202,7 @@ window.PSD_CONFIG = {
       categoryLabel: "ピジョン・模様系",
       beginner: true,
       featured: false,
+      pickupHome: false,
       price: "¥4,800〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image.jpeg",
@@ -217,6 +222,7 @@ window.PSD_CONFIG = {
       categoryLabel: "レッド系",
       beginner: true,
       featured: false,
+      pickupHome: false,
       price: "¥4,400〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 2.jpeg",
@@ -236,6 +242,7 @@ window.PSD_CONFIG = {
       categoryLabel: "イエロー・白・ワイルド",
       beginner: true,
       featured: false,
+      pickupHome: false,
       price: "¥4,800〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 6.jpeg",
@@ -255,6 +262,7 @@ window.PSD_CONFIG = {
       categoryLabel: "イエロー・白・ワイルド",
       beginner: false,
       featured: false,
+      pickupHome: false,
       price: "¥7,800〜",
       size: "約 8〜10cm",
       image: "./images/Image 3.jpeg",
@@ -262,7 +270,7 @@ window.PSD_CONFIG = {
       description:
         "自然界の気品を色濃く残すグリーンディスカス。落ち着いた黄土〜オリーブ色の体に浮かぶ9本のバーと、下腹部に入る赤いスポットが、愛好家を惹きつけてやみません。",
       waterTemp: "28〜30℃",
-      anacharisNote: "植物の力を活かした自然志向の環境に最も似合う",
+      anacharisNote: "上部濾過の植物濾過で安定した清浄な水質が似合う系統",
       shopifyPath: "products/wild-green"
     },
     {
@@ -274,6 +282,7 @@ window.PSD_CONFIG = {
       categoryLabel: "イエロー・白・ワイルド",
       beginner: true,
       featured: false,
+      pickupHome: false,
       price: "¥4,980〜",
       size: "約 6〜7cm（若魚）",
       image: "./images/Image 5.jpeg",
@@ -286,9 +295,7 @@ window.PSD_CONFIG = {
     }
   ],
 
-  // YouTube水族館 紹介動画リスト
-  // ※動画ID（例: "dQw4w9WgXcQ"）を入れると、クリック時にそのまま埋め込み再生できます。
-  // 空文字 "" の場合は公式チャンネルへ誘導するギャラリーカードとして美しく表示されます。
+  // YouTube水族館 紹介動画リスト（TOPページでは pickupHome: true の代表2本を表示）
   youtubeVideos: [
     {
       id: "yt-chibi-1year",
@@ -299,7 +306,18 @@ window.PSD_CONFIG = {
       summary:
         "小さな若魚からじっくり育てたディスカスたちの1年後の姿。始めやすい価格の個体でも、手をかければ見事な主役へと育ちます。",
       thumbnail: "./images/hero-youtube-tank.jpg",
-      featured: true
+      pickupHome: true
+    },
+    {
+      id: "yt-100days",
+      videoId: "kkAGhj55s3Y",
+      tag: "100日検証",
+      duration: "植物濾過ログ",
+      title: "水草濾過装置で100日飼育したディスカス水槽のリアル",
+      summary:
+        "上部濾過槽にアナカリスを活用した植物濾過の長期レポート。水質の変化やベアタンク水槽のメンテナンスのコツを公開しています。",
+      thumbnail: "./images/Image 3.jpeg",
+      pickupHome: true
     },
     {
       id: "yt-180cm-tank",
@@ -310,18 +328,7 @@ window.PSD_CONFIG = {
       summary:
         "色とりどりのディスカスがゆったり群泳する180cm水槽の立ち上げ記録。水槽のリアルな雰囲気をご覧いただけます。",
       thumbnail: "./images/Image 12.jpeg",
-      featured: false
-    },
-    {
-      id: "yt-100days",
-      videoId: "kkAGhj55s3Y",
-      tag: "100日検証",
-      duration: "飼育ログ",
-      title: "水草濾過装置で100日飼育したディスカス水槽のリアル",
-      summary:
-        "アナカリスやナヤスを使った水草濾過の長期レポート。水質の変化やメンテナンスのコツまで包み隠さず公開しています。",
-      thumbnail: "./images/Image 3.jpeg",
-      featured: false
+      pickupHome: false
     },
     {
       id: "yt-discus-game",
@@ -332,11 +339,11 @@ window.PSD_CONFIG = {
       summary:
         "無料ゲーム『はじめてのディスカス』の遊び方や制作への想いを紹介。お迎え前の予習にもぴったりな1本です。",
       thumbnail: "./images/Image 10.jpeg",
-      featured: false
+      pickupHome: false
     }
   ],
 
-  // よくある質問（FAQ：後から文言・項目を簡単に差し替え・追加可能）
+  // よくある質問（FAQ：購入直前の不安解消）
   faqList: [
     {
       id: "faq-shipping",
@@ -348,51 +355,13 @@ window.PSD_CONFIG = {
       id: "faq-beginner",
       question: "初心者でも飼えますか？事前に準備が必要なものは？",
       answer:
-        "基本の環境を整えれば初めての方でも十分に育てられます。ディスカスは高水温を好むため「水温28〜30℃を安定して保てるヒーター」と、掃除や水質管理がしやすい「ベアタンク水槽＋上部濾過（アナカリス等の植物濾過の併用もおすすめ）」の準備が安心です。低水温の魚との混泳は向かないため、まずは無料ゲームやYouTube水族館の動画で飼育イメージを掴んでからのお迎えをおすすめしています。"
+        "基本の環境を整えれば初めての方でも十分に育てられます。ディスカスは高水温を好むため「水温28〜30℃を安定して保てるヒーター」と、掃除や水質管理がしやすい「ベアタンク水槽＋上部濾過（上部濾過槽にアナカリスを入れる植物濾過の併用もおすすめ）」の準備が安心です。低水温の魚との混泳は向かないため、まずは飼育環境を整えてからのお迎えをおすすめしています。"
     },
     {
       id: "faq-flow",
-      question: "このサイトの「ディスカス図鑑」と「オンラインストア」の違い・購入の流れは？",
+      question: "「ディスカス図鑑」と「オンラインストア」の違い・購入の流れは？",
       answer:
-        "このページの「ディスカス図鑑」では、代表的な人気品種の特徴・サイズ目安・参考価格を分かりやすくご紹介しています。実際のご購入は「オンラインストア」にて、現在の在庫状況・お届けサイズ・発送予定日をご確認のうえご注文いただく流れです。"
-    }
-  ],
-
-  // 将来のブログ・読み物（Cloudflare D1 連携予定の拡張枠）
-  journalPosts: [
-    {
-      date: "Coming Soon",
-      category: "水質と水草",
-      title: "水草と楽しむディスカス水槽。水温と浄化バランスの話",
-      excerpt: "高水温環境でも扱いやすい水草の選び方と、無理なく水質を保つコツを整理します。"
-    },
-    {
-      date: "Coming Soon",
-      category: "はじめてのお迎え",
-      title: "60cm水槽から始めるディスカス飼育。最初に揃える5つの道具",
-      excerpt: "高価な専用機器をいきなり揃える前に、本当に必要な設備だけをシンプルにまとめました。"
-    },
-    {
-      date: "Coming Soon",
-      category: "個体選びのヒント",
-      title: "若魚から育てる楽しさ。発色が変わる3ヶ月間の成長記録",
-      excerpt: "お迎えした日の淡い色合いが、少しずつ王者の風格へと変化していく様子を紹介します。"
-    }
-  ],
-
-  // 将来のコミュニティ・ディスカスシェア（SNS風交流の拡張枠）
-  communitySnapshots: [
-    {
-      image: "./images/Image 10.jpeg",
-      handwritten: "お迎え2週間目。水草の間からエサをねだるようになりました！",
-      author: "@aqua_mori（サンプル）",
-      tag: "チェッカーボードピジョン"
-    },
-    {
-      image: "./images/Image 6.jpeg",
-      handwritten: "朝の光が入った瞬間がいちばんきれい。毎日眺めるのが楽しみです。",
-      author: "@discus_note（サンプル）",
-      tag: "ゴールデンイエローダイヤ"
+        "このサイトの「ラインナップ・図鑑」では、代表的な人気品種の特徴・サイズ目安・参考価格を分かりやすくご紹介しています。各品種の詳細画面から「オンラインストアで見る（購入）」へ進むと、最新の在庫状況・お届けサイズ・発送予定日をご確認のうえそのままご注文いただけます。"
     }
   ]
 };

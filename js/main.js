@@ -1,11 +1,11 @@
 /**
  * ==========================================================================
- * Plant Safe Discus — メイン制御スクリプト
- * - 右上メニューの確実な開閉（PC/モバイル共通スライドドロワー＋背景クリック＋Esc）
- * - オレンジ波打つボタンの2層液面SVG生成（ホバーで躍動的に波打つ）
- * - 上下スクロール連動の気泡ブクブク＆水流ゆらぎ演出（軽量GPU transform/opacity）
- * - IntersectionObserver 軽量フェードイン（unobserve対応）
- * - 品種フィルター・詳細モーダル・別制作アプリ iframe 埋め込み
+ * Plant Safe Discus — メイン制御スクリプト（3ページ共通）
+ * - 右上メニュー＆スライドドロワー開閉（PC/モバイル共通）
+ * - オレンジ波打つボタン（.wave-btn）の2層液面SVG注入
+ * - config.js の外部リンク・品種件数の一括反映
+ * - ページごとの動的セクション描画（TOPピックアップ / 図鑑フィルター / YouTube / FAQ）
+ * - 詳細モーダル・法務モーダル・軽量スクロール演出
  * ==========================================================================
  */
 
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const ui = window.PSD_COMPONENTS;
   if (!config || !ui) return;
 
-  /* 2. config.js の外部リンクを data-link 属性へ一括反映 */
+  /* 2. config.js の外部リンク＆動的件数を一括反映 */
   function resolveLink(key) {
     return key.split(".").reduce((acc, part) => (acc ? acc[part] : undefined), config.links);
   }
@@ -82,6 +82,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = el.getAttribute("data-link");
     const url = resolveLink(key);
     if (url) el.setAttribute("href", url);
+  });
+
+  // 品種数をハードコードせず配列から自動反映
+  document.querySelectorAll("[data-discus-count]").forEach((el) => {
+    el.textContent = String(config.discusList.length);
   });
 
   const yearEl = document.getElementById("current-year");
@@ -163,53 +168,69 @@ document.addEventListener("DOMContentLoaded", () => {
     openModal(ui.buildDiscusModalHtml(discus, config.links.shopifyStore));
   };
 
-  /* 5. 水平ディスカス写真リボン＆図鑑フィルター */
+  /* 5. TOPページ専用：写真リボン＆人気・初心者おすすめピックアップ */
   ui.renderDiscusRibbon(config.discusList, openDiscusModal);
-
-  let activeCategory = "all";
-  let beginnerOnly = false;
-
-  function updateDiscusView() {
-    const filtered = config.discusList.filter((item) => {
-      const catMatch = activeCategory === "all" || item.category === activeCategory;
-      const beginnerMatch = !beginnerOnly || item.beginner;
-      return catMatch && beginnerMatch;
-    });
-
-    ui.renderDiscusCatalog(filtered, {
-      showFeatured: activeCategory === "all" && !beginnerOnly,
-      observeElements,
-      onSelect: openDiscusModal
-    });
-  }
-
-  const filterTabs = document.querySelectorAll(".filter-tab");
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      activeCategory = tab.getAttribute("data-filter") || "all";
-      filterTabs.forEach((t) => {
-        const isCurrent = t === tab;
-        t.classList.toggle("is-active", isCurrent);
-        t.setAttribute("aria-selected", String(isCurrent));
-      });
-      updateDiscusView();
-    });
+  ui.renderHomePickup(config.discusList, {
+    observeElements,
+    onSelect: openDiscusModal
   });
 
-  const beginnerToggle = document.getElementById("beginner-toggle");
-  if (beginnerToggle) {
-    beginnerToggle.addEventListener("click", () => {
-      beginnerOnly = !beginnerOnly;
-      beginnerToggle.setAttribute("aria-pressed", String(beginnerOnly));
-      updateDiscusView();
+  /* 6. 図鑑ページ専用：全品種一覧＆フィルター制御 */
+  const catalogGrid = document.getElementById("discus-grid");
+  if (catalogGrid) {
+    let activeCategory = "all";
+    let beginnerOnly = false;
+
+    function updateDiscusView() {
+      const filtered = config.discusList.filter((item) => {
+        const catMatch = activeCategory === "all" || item.category === activeCategory;
+        const beginnerMatch = !beginnerOnly || item.beginner;
+        return catMatch && beginnerMatch;
+      });
+
+      ui.renderDiscusCatalog(filtered, {
+        showFeatured: activeCategory === "all" && !beginnerOnly,
+        observeElements,
+        onSelect: openDiscusModal
+      });
+    }
+
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.getAttribute("data-filter") || "all";
+        filterTabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle("is-active", isCurrent);
+          t.setAttribute("aria-selected", String(isCurrent));
+        });
+        updateDiscusView();
+      });
     });
+
+    const beginnerToggle = document.getElementById("beginner-toggle");
+    if (beginnerToggle) {
+      beginnerToggle.addEventListener("click", () => {
+        beginnerOnly = !beginnerOnly;
+        beginnerToggle.setAttribute("aria-pressed", String(beginnerOnly));
+        updateDiscusView();
+      });
+    }
+
+    updateDiscusView();
   }
 
-  updateDiscusView();
+  /* 7. YouTube（TOPは代表2本）・FAQ・法務モーダル */
+  const ytGrid = document.getElementById("youtube-grid");
+  if (ytGrid) {
+    const mode = ytGrid.getAttribute("data-yt-mode");
+    const ytList =
+      mode === "home"
+        ? config.youtubeVideos.filter((v) => v.pickupHome).slice(0, 2)
+        : config.youtubeVideos;
+    ui.renderYouTubeSection(ytList, config.links.youtubeChannel);
+  }
 
-  /* 6. YouTube・読み物・コミュニティ・FAQ＆法務モーダル */
-  ui.renderYouTubeSection(config.youtubeVideos, config.links.youtubeChannel);
-  ui.renderCommunitySection(config.journalPosts, config.communitySnapshots);
   ui.renderFaqSection(config.faqList);
 
   document.querySelectorAll("[data-legal]").forEach((btn) => {
@@ -222,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
   observeElements(document.querySelectorAll("[data-reveal]"));
   ui.refreshIcons();
 
-  /* 7. ヘッダーのスクロール変化 ＋ 上下スクロール連動「気泡ブクブク＆水流ゆらぎ」 */
+  /* 8. ヘッダーのスクロール変化 ＋ 上下スクロール連動「気泡＆水流ゆらぎ」 */
   const header = document.getElementById("site-header");
   let lastScrollY = window.scrollY;
   let lastBubbleTime = 0;
@@ -236,10 +257,8 @@ document.addEventListener("DOMContentLoaded", () => {
     bubble.className = "scroll-bubble";
 
     const size = 6 + Math.random() * 11;
-    // 左右の画面端（3%〜14% または 86%〜96%）から湧き上がるため本文の邪魔にならない
     const onLeft = Math.random() > 0.5;
     const xPos = onLeft ? 2 + Math.random() * 11 : 87 + Math.random() * 10;
-    // 下スクロール時は画面下部から、上スクロール時は画面中上部からふわりと上昇
     const yPos = direction > 0 ? 64 + Math.random() * 28 : 26 + Math.random() * 44;
     const drift = (Math.random() - 0.5) * 34;
     const rise = -(95 + Math.random() * 105);
@@ -272,13 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
     lastScrollY = currentY;
     if (Math.abs(delta) < 3) return;
 
-    // 水草と波線に水流のしなり（穏やかな角度・横揺れ）を与える
     const clampedTilt = Math.max(-7, Math.min(7, delta * 0.14));
     const clampedWave = Math.max(-18, Math.min(18, delta * 0.35));
     document.documentElement.style.setProperty("--scroll-tilt", `${clampedTilt.toFixed(2)}deg`);
     document.documentElement.style.setProperty("--scroll-wave", `${clampedWave.toFixed(1)}px`);
 
-    // 90ms間隔でブクブク気泡を1〜2粒生成
     const now = performance.now();
     if (now - lastBubbleTime > 90) {
       lastBubbleTime = now;
@@ -288,7 +305,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // スクロール停止後に水流の傾きを自然に0へ戻す
     if (settleTimer) window.clearTimeout(settleTimer);
     settleTimer = window.setTimeout(() => {
       document.documentElement.style.setProperty("--scroll-tilt", "0deg");
@@ -299,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* 8. 水の波紋マイクロインタラクション（主要ボタン押下時） */
+  /* 9. 水の波紋マイクロインタラクション（主要ボタン押下時） */
   if (!prefersReducedMotion) {
     document.querySelectorAll(".wave-btn, .btn, .hero-sub-cta").forEach((btn) => {
       btn.style.position = "relative";
@@ -316,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* 9. 別制作アプリ埋め込みスロット（config.links.gameEmbedUrl 設定時に iframe 自動表示） */
+  /* 10. 別制作アプリ埋め込みスロット（config.links.gameEmbedUrl 設定時に iframe 自動表示） */
   const gameEmbedSlot = document.getElementById("game-embed-slot");
   const embedUrl = config.links && config.links.gameEmbedUrl ? config.links.gameEmbedUrl.trim() : "";
 

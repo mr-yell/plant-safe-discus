@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ラインナップ・図鑑 | Plant Safe Discus</title>
+  <meta name="description" content="Plant Safe Discus のディスカス一覧・図鑑ページ。ブルー系・レッド系・ピジョン系・ワイルド系までカテゴリーや初心者おすすめで絞り込み、詳細や飼育目安を確認してオンラインストアで購入できます。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/reset.css?v=14">
+  <link rel="stylesheet" href="./css/style.css?v=14">
+  <link rel="stylesheet" href="./css/motion.css?v=14">
+</head>
+<body data-page="catalog">
+  <!-- 共通SVG定義 -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="discus-silhouette" viewBox="0 0 128 118">
+        <path fill-rule="evenodd" d="M22,50 C28,20 52,6 76,10 C96,14 109,28 117,45 L122,49 L117,54 C110,72 95,86 73,90 C50,94 28,80 22,58 L6,66 Q12,54 6,42 Z M99,42 A3.2,3.2 0 1,0 99,48.4 A3.2,3.2 0 1,0 99,42 Z" />
+        <path d="M84,86 C72,98 60,107 44,113 C58,104 68,96 75,87 Z" />
+      </symbol>
+      <symbol id="anacharis-silhouette" viewBox="0 0 84 220">
+        <path d="M42,220 C40,175 45,120 41,16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <g fill="currentColor">
+          <path d="M41,28 C30,22 20,24 14,31 C24,32 33,31 41,30 Z" />
+          <path d="M41,28 C52,20 62,22 68,28 C58,30 49,30 41,30 Z" />
+          <path d="M41,46 C28,40 16,42 10,50 C22,51 32,50 41,48 Z" />
+          <path d="M41,46 C54,38 66,40 73,47 C61,49 51,49 41,48 Z" />
+          <path d="M42,68 C27,61 15,64 8,73 C21,74 32,72 42,70 Z" />
+          <path d="M42,68 C57,60 69,63 76,71 C63,73 52,72 42,70 Z" />
+          <path d="M42,92 C26,86 14,90 7,99 C20,99 32,97 42,94 Z" />
+          <path d="M42,92 C58,85 70,88 78,97 C64,98 53,97 42,94 Z" />
+          <path d="M42,118 C27,112 15,115 9,124 C21,125 32,123 42,120 Z" />
+          <path d="M42,118 C57,111 69,114 76,123 C63,124 52,122 42,120 Z" />
+          <path d="M42,146 C28,140 17,144 11,152 C23,153 33,151 42,148 Z" />
+          <path d="M42,146 C56,139 67,142 74,151 C62,152 52,150 42,148 Z" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 共通ヘッダー -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar-wrap">
+      <div class="header-pill">
+        <a href="./index.html" class="header-logo-cap" aria-label="Plant Safe Discus ホームへ">
+          <svg class="header-logo-cap__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 18L17 7L26 18L17 29L5 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M26 18L33 11V25L26 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M12 18C15 15 19 15 22 18" stroke="#F19E3E" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="13" cy="15.5" r="1.3" fill="currentColor" />
+          </svg>
+          <span class="header-logo-cap__text">
+            <span class="header-logo-cap__name">Plant Safe Discus</span>
+            <span class="header-logo-cap__sub">DISCUS SPECIALTY</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="メインナビゲーション">
+          <a class="header-nav__link" href="./index.html">
+            <i data-lucide="home" aria-hidden="true"></i>
+            <span>ホーム</span>
+          </a>
+          <a class="header-nav__link is-current" href="./catalog.html" aria-current="page">
+            <i data-lucide="fish" aria-hidden="true"></i>
+            <span>ラインナップ・図鑑</span>
+          </a>
+          <a class="header-nav__link" href="./index.html#faq">
+            <i data-lucide="help-circle" aria-hidden="true"></i>
+            <span>よくある質問</span>
+          </a>
+          <a class="header-nav__link" href="./business.html">
+            <i data-lucide="building-2" aria-hidden="true"></i>
+            <span>法人様へ</span>
+          </a>
+        </nav>
+
+        <div class="header-pill-right">
+          <a class="header-store-btn" data-link="shopifyStore" href="./catalog.html#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストア</span>
+            <i data-lucide="arrow-right" class="header-store-btn__arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <button class="header-menu-sq" id="menu-open" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 右端追従タブ（PCのみ） -->
+  <a class="side-sticky-tab" data-link="shopifyStore" href="./catalog.html#discus" target="_blank" rel="noopener noreferrer" aria-label="オンラインストアを見る">
+    <span class="side-sticky-tab__badge">公式通販</span>
+    <span class="side-sticky-tab__label">オンライン<br>ストア ▶</span>
+    <img src="./images/Image%2012.jpeg" alt="" loading="lazy" decoding="async">
+  </a>
+
+  <!-- 共通スライドメニュー -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <span style="font-weight: 700; font-size: 1.05rem;">Plant Safe Discus</span>
+        <button class="header-menu-sq" id="menu-close" type="button" aria-label="メニューを閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="ドロワーナビゲーション">
+        <a class="mobile-drawer__link" href="./index.html">
+          <span class="mobile-drawer__link-left"><i data-lucide="home" aria-hidden="true"></i><span>ホーム</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./catalog.html">
+          <span class="mobile-drawer__link-left"><i data-lucide="fish" aria-hidden="true"></i><span>ラインナップ・図鑑</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./index.html#story">
+          <span class="mobile-drawer__link-left"><i data-lucide="sparkles" aria-hidden="true"></i><span>選ばれる3つの理由</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./index.html#faq">
+          <span class="mobile-drawer__link-left"><i data-lucide="help-circle" aria-hidden="true"></i><span>購入前の安心ガイド（FAQ）</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./catalog.html#shipping-guide">
+          <span class="mobile-drawer__link-left"><i data-lucide="package-check" aria-hidden="true"></i><span>発送・梱包・死着保証</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./index.html#game">
+          <span class="mobile-drawer__link-left"><i data-lucide="gamepad-2" aria-hidden="true"></i><span>無料ゲーム体験</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./index.html#youtube">
+          <span class="mobile-drawer__link-left"><i data-lucide="play-circle" aria-hidden="true"></i><span>YouTube水族館</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="./business.html">
+          <span class="mobile-drawer__link-left"><i data-lucide="building-2" aria-hidden="true"></i><span>法人・業者様へ</span></span><span>→</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer__foot">
+      <a class="drawer-yt-card yt-avatar-link" data-link="youtubeChannel" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0" target="_blank" rel="noopener noreferrer">
+        <img class="yt-avatar-img" src="./images/youtube-channel-icon.png" alt="YouTube水族館">
+        <div>
+          <p style="font-weight: 700; font-size: 0.95rem;">YouTube水族館 公式チャンネル</p>
+          <p style="font-size: 0.8rem; opacity: 0.84;">飼育の様子を動画で見る →</p>
+        </div>
+      </a>
+      <a class="btn btn--amber" data-link="shopifyStore" href="./catalog.html#discus" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span>オンラインストアを見る</span>
+        <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ページヒーロー -->
+    <section class="page-hero">
+      <div class="water-ambient" aria-hidden="true">
+        <div class="water-caustics"></div>
+        <svg class="swim-fish swim-fish--right" style="top: 26%; width: 82px; --fish-dur: 34s; --fish-delay: -8s; --fish-op: 0.14;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="right: 3%; width: 68px; --sway-dur: 8s; --sway-delay: -2s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+      </div>
+
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="./index.html">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">ラインナップ・図鑑</span>
+        </nav>
+
+        <div class="page-hero__inner">
+          <div>
+            <p class="page-hero__en">DISCUS LINE UP</p>
+            <h1 class="page-hero__title">ラインナップ・ディスカス図鑑</h1>
+            <p class="page-hero__lead">
+              定番のブルーダイヤモンドからワイルド系まで、現在掲載中の全 <strong data-discus-count></strong> 品種をご紹介。気になるカードをタップすると特徴・参考価格・飼育水温を確認でき、そのままオンラインストアへ進めます。
+            </p>
+          </div>
+          <div class="page-hero__actions">
+            <a class="wave-btn" data-link="shopifyCollection" href="#discus" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span>オンラインストアで在庫を見る</span>
+              <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 濃紺 → 純白の2層波線 -->
+    <div class="wave-divider" style="background-color: var(--bg-navy);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,30 C340,64 740,2 1140,42 C1290,56 1380,36 1440,26 L1440,70 L0,70 Z" fill="rgba(255, 255, 255, 0.28)"></path>
+        <path class="wave-layer--front" d="M0,42 C320,4 740,66 1120,24 C1280,8 1380,22 1440,34 L1440,70 L0,70 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         全品種一覧・カテゴリー絞り込み＆初心者おすすめフィルター
+         ==================================================================== -->
+    <section class="section section--white" id="discus">
+      <div class="container">
+        <div class="catalog-controls" data-reveal>
+          <div class="filter-tabs" role="tablist" aria-label="品種カテゴリー">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">すべて</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="blue">ブルー系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="red">レッド系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="pigeon">ピジョン・模様系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="special">イエロー・白・ワイルド</button>
+          </div>
+
+          <div class="filter-sub">
+            <button class="beginner-toggle" id="beginner-toggle" type="button" aria-pressed="false">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>初心者おすすめのみ</span>
+            </button>
+            <span class="catalog-count" id="catalog-count"></span>
+          </div>
+        </div>
+
+        <!-- 1匹目ピックアップ横長枠（すべて表示時） -->
+        <div id="discus-featured"></div>
+
+        <!-- 全品種カード一覧 -->
+        <div class="craft-grid" id="discus-grid" aria-live="polite"></div>
+
+        <div class="catalog-cta-center" data-reveal>
+          <a class="wave-btn" data-link="shopifyCollection" href="#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストアで見る（購入）</span>
+            <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+          </a>
+          <p class="catalog-cta-note">※表示価格は若魚サイズの参考目安です。最新の入荷状況やサイズはオンラインストアでご確認ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         発送・梱包・死着保証ガイド（ページ下部）
+         ==================================================================== -->
+    <div class="community-outer">
+      <section class="section water-rounded-band" id="shipping-guide">
+        <div class="container">
+          <header class="yona-head" data-reveal>
+            <div class="yona-head__top">
+              <h2 class="yona-head__title">発送・梱包・死着保証のご案内</h2>
+              <span class="yona-head__en">SHIPPING &amp; GUARANTEE</span>
+            </div>
+            <div class="yona-head__split">
+              <p class="yona-head__lead-strong">
+                ディスカスに負担をかけない梱包と、<br>お迎え時の安心サポート。
+              </p>
+              <p class="yona-head__lead-body">
+                生体通販が初めての方にも安心してお迎えいただけるよう、季節ごとの温度対策・死着保証・お迎え前の準備ポイントをまとめました。
+              </p>
+            </div>
+          </header>
+
+          <div class="shipping-grid" data-reveal>
+            <article class="shipping-card">
+              <span class="shipping-card__icon" aria-hidden="true">
+                <i data-lucide="thermometer"></i>
+              </span>
+              <h3 class="shipping-card__title">01 / 季節に合わせた保温・保冷梱包</h3>
+              <p class="shipping-card__text">
+                発泡スチロールの断熱箱を使用し、発送日の気温と配送地域に合わせて最適な温度対策を行います。
+              </p>
+              <ul class="shipping-card__list">
+                <li>冬季・寒冷時は専用保温カイロを同梱</li>
+                <li>夏季・猛暑時は保冷剤で水温上昇を抑制</li>
+                <li>酸素を十分に封入した二重パッキングで発送</li>
+              </ul>
+            </article>
+
+            <article class="shipping-card">
+              <span class="shipping-card__icon" aria-hidden="true">
+                <i data-lucide="shield-check"></i>
+              </span>
+              <h3 class="shipping-card__title">02 / 万が一の死着保証について</h3>
+              <p class="shipping-card__text">
+                状態の良い個体のみを発送しておりますが、万が一到着時に死着があった場合は保証規定に沿って誠実に対応いたします。
+              </p>
+              <ul class="shipping-card__list">
+                <li>お受け取り後、袋を開封する前に状態をご確認ください</li>
+                <li>死着が確認された場合は、未開封のまま写真を撮影のうえ当日中にご連絡ください</li>
+                <li>詳しい保証条件・発送可能エリアはオンラインストアの商品ページに記載しています</li>
+              </ul>
+            </article>
+
+            <article class="shipping-card">
+              <span class="shipping-card__icon" aria-hidden="true">
+                <i data-lucide="droplets"></i>
+              </span>
+              <h3 class="shipping-card__title">03 / お迎え前の準備チェック</h3>
+              <p class="shipping-card__text">
+                到着後すぐに落ち着いた環境へ入れられるよう、あらかじめ水槽の立ち上げと水温調整を済ませておくと安心です。
+              </p>
+              <ul class="shipping-card__list">
+                <li>水温は28〜30℃を安定して保てるヒーターを準備</li>
+                <li>掃除・水質管理がしやすいベアタンク水槽＋上部濾過（アナカリス等の植物濾過併用もおすすめ）</li>
+                <li>到着時は袋のまま浮かべて温度合わせ後、ゆっくり水合わせを行ってください</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="shipping-actions" data-reveal>
+            <div>
+              <p style="font-weight: 700; font-size: 1rem; color: var(--ink-primary);">
+                ご不明点があれば、購入前にお気軽にご相談ください。
+              </p>
+              <p style="margin-top: 4px; font-size: 0.88rem; color: var(--ink-secondary);">
+                水槽サイズや混泳の可否、おすすめの組み合わせなどもご案内しています。
+              </p>
+            </div>
+            <div class="shipping-actions__btns">
+              <a class="btn btn--outline-dark" data-link="contactForm" href="./index.html#faq" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="message-square" aria-hidden="true"></i>
+                <span>購入前のご相談</span>
+              </a>
+              <a class="wave-btn" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="shopping-bag" aria-hidden="true"></i>
+                <span>オンラインストアを見る</span>
+                <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 共通フッター（水色背景から白縁オレンジ波へ滑らかに接続） -->
+  <div class="footer-wave-wrap" style="background-color: var(--bg-water);" aria-hidden="true">
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+      <path class="wave-layer--back" d="M0,38 C320,4 680,74 1060,28 C1240,6 1360,24 1440,36 L1440,84 L0,84 Z" fill="#FFFFFF"></path>
+      <path class="wave-layer--front" d="M0,46 C320,12 680,82 1060,36 C1240,14 1360,32 1440,44 L1440,84 L0,84 Z" fill="#EE9A3A"></path>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-line">
+        <span>Plant Safe Discus</span>
+        <span>by YouTube水族館</span>
+      </div>
+
+      <div class="footer-upcoming-bar">
+        <span class="footer-upcoming-bar__tag">COMING SOON</span>
+        <span>「飼育ジャーナル（読み物）」および「みんなのディスカス広場」は順次公開予定です。</span>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <a
+            class="footer-seal yt-avatar-link"
+            data-link="youtubeChannel"
+            href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube水族館 公式チャンネルを開く"
+          >
+            <img
+              class="yt-avatar-img"
+              src="./images/youtube-channel-icon.png"
+              alt="YouTube水族館 チャンネルアイコン"
+            >
+            <span class="footer-seal__text">Plant Safe Discus<br>&times; YouTube水族館</span>
+          </a>
+        </div>
+
+        <div class="footer-cols">
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="./index.html">ホーム</a></li>
+            <li><a class="footer-col__link" href="./catalog.html">ラインナップ・図鑑</a></li>
+            <li><a class="footer-col__link" href="./catalog.html#shipping-guide">発送・梱包・死着保証</a></li>
+            <li><a class="footer-col__link" href="./index.html#story">選ばれる3つの理由</a></li>
+          </ul>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="./index.html#faq">よくある質問（FAQ）</a></li>
+            <li><a class="footer-col__link" href="./index.html#game">無料ゲーム体験</a></li>
+            <li><a class="footer-col__link" href="./index.html#youtube">YouTube水族館</a></li>
+            <li><a class="footer-col__link" href="./business.html">法人・業者様へ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-sns-label">SNS / 公式チャンネル</p>
+          <div class="footer-sns">
+            <a class="sns-link" data-link="social.youtube" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0" target="_blank" rel="noopener noreferrer" aria-label="YouTube水族館">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect>
+                <polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"></polygon>
+              </svg>
+            </a>
+            <a class="sns-link" data-link="social.instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a class="sns-link" data-link="social.x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <i data-lucide="share-2" aria-hidden="true"></i>
+            </a>
+            <a class="sns-link" data-link="social.line" href="https://line.me/" target="_blank" rel="noopener noreferrer" aria-label="公式LINE">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+            </a>
+          </div>
+          <a class="btn btn--navy" data-link="shopifyStore" href="./catalog.html#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストアを見る</span>
+            <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-legal-list">
+        <a data-link="contactForm" href="./index.html#faq" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+        <button type="button" data-legal="tokushoho">特定商取引法に基づく表記</button>
+        <button type="button" data-legal="privacy">プライバシーポリシー</button>
+      </div>
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Plant Safe Discus / YouTube水族館</p>
+    </div>
+  </footer>
+
+  <!-- 共通モーダル -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" id="modal-panel">
+      <button class="modal-close" id="modal-close" type="button" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:18px;height:18px;">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script defer src="./js/config.js?v=14"></script>
+  <script defer src="./js/components.js?v=14"></script>
+  <script defer src="./js/main.js?v=14"></script>
+  <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
+</body>
+</html>
