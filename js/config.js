@@ -20,9 +20,9 @@ window.PSD_CONFIG = {
 
   // 外部リンク集（ここを書き換えるだけで全ページのボタン・リンクに一括反映されます）
   links: {
-    // オンラインストアURL（Shopify 正式オープン時に差し替え）
-    shopifyStore: "https://plantsafediscus.myshopify.com/",
-    shopifyCollection: "https://plantsafediscus.myshopify.com/collections/discus",
+    // オンラインストアURL（現在は準備中ページ ./store.html を表示。正式オープン時に本番URLへ差し替え）
+    shopifyStore: "./store.html",
+    shopifyCollection: "./store.html",
     // 自作ディスカス飼育体験アプリ『はじめてのディスカス』
     // ※将来 iframe 埋め込み対応先へ移行した場合は gameEmbedUrl へURLを設定可能
     gameApp: "https://discus-life-chapter-one.roanchestnut2.chatgpt.site/",

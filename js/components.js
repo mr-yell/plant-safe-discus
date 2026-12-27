@@ -65,10 +65,23 @@ window.PSD_COMPONENTS = (() => {
     });
   }
 
+  function isExternalUrl(url) {
+    return /^https?:\/\//i.test(String(url || ""));
+  }
+
   function buildProductUrl(item, shopifyBaseUrl) {
-    const fallback = shopifyBaseUrl || "https://plantsafediscus.myshopify.com/";
+    const fallback = shopifyBaseUrl || "./store.html";
+    // 準備中ページ（相対HTMLパス）の場合は ?item=<id> を付けて選択品種を引き継ぐ
+    if (!isExternalUrl(fallback) || /\.html(?:[?#]|$)/i.test(fallback)) {
+      const sep = fallback.includes("?") ? "&" : "?";
+      return `${fallback}${sep}item=${encodeURIComponent(item.id)}`;
+    }
     const base = fallback.replace(/\/+$/, "");
     return item.shopifyPath ? `${base}/${item.shopifyPath}` : fallback;
+  }
+
+  function buildLinkAttrs(url) {
+    return isExternalUrl(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
   }
 
   /**
@@ -113,7 +126,7 @@ window.PSD_COMPONENTS = (() => {
             <button class="card-detail-btn" type="button" data-open-detail="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)} の詳細を見る">
               <span>詳細</span>
             </button>
-            <a class="card-buy-btn" href="${escapeHtml(productUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} をオンラインストアで購入する">
+            <a class="card-buy-btn" href="${escapeHtml(productUrl)}"${buildLinkAttrs(productUrl)} aria-label="${escapeHtml(item.name)} をオンラインストアで購入する">
               <i data-lucide="shopping-bag" aria-hidden="true"></i>
               <span>購入する</span>
             </a>
@@ -228,7 +241,7 @@ window.PSD_COMPONENTS = (() => {
               <button class="card-detail-btn" type="button" data-open-detail="${escapeHtml(pickup.id)}">
                 <span>詳細を見る</span>
               </button>
-              <a class="card-buy-btn" href="${escapeHtml(pickupUrl)}" target="_blank" rel="noopener noreferrer">
+              <a class="card-buy-btn" href="${escapeHtml(pickupUrl)}"${buildLinkAttrs(pickupUrl)}>
                 <i data-lucide="shopping-bag" aria-hidden="true"></i>
                 <span>オンラインストアで購入</span>
                 <i data-lucide="arrow-right" aria-hidden="true"></i>
@@ -257,8 +270,7 @@ window.PSD_COMPONENTS = (() => {
    * 2. ディスカス詳細モーダルHTML（購入ボタンを明確に配置）
    */
   function buildDiscusModalHtml(item, shopifyBaseUrl) {
-    const base = shopifyBaseUrl.replace(/\/+$/, "");
-    const targetUrl = item.shopifyPath ? `${base}/${item.shopifyPath}` : shopifyBaseUrl;
+    const targetUrl = buildProductUrl(item, shopifyBaseUrl);
 
     return `
       <div class="modal-detail">
@@ -308,7 +320,7 @@ window.PSD_COMPONENTS = (() => {
           </div>
 
           <div class="modal-cta-stack">
-            <a class="wave-btn modal-buy-btn" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="wave-btn modal-buy-btn" href="${escapeHtml(targetUrl)}"${buildLinkAttrs(targetUrl)}>
               <i data-lucide="shopping-bag" aria-hidden="true"></i>
               <span>オンラインストアで見る（購入）</span>
               <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
@@ -482,6 +494,33 @@ window.PSD_COMPONENTS = (() => {
     `;
   }
 
+  /**
+   * 6. オンラインストア準備中ページ：選択品種プレビュー描画
+   */
+  function renderComingSelectedItem(items) {
+    const slot = document.getElementById("coming-selected-item");
+    if (!slot || !Array.isArray(items)) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get("item");
+    if (!itemId) return;
+
+    const found = items.find((d) => d.id === itemId);
+    if (!found) return;
+
+    slot.hidden = false;
+    slot.innerHTML = `
+      <div class="coming-selected-card">
+        <img src="${safeImageUrl(found.image)}" alt="${escapeHtml(found.name)}" decoding="async">
+        <div class="coming-selected-card__body">
+          <span class="coming-selected-card__label">ご検討中の品種（オープン後にお迎えいただけます）</span>
+          <p class="coming-selected-card__name">${escapeHtml(found.name)} <small>${escapeHtml(found.enName)}</small></p>
+          <p class="coming-selected-card__price">${escapeHtml(found.price)} <span>/ ${escapeHtml(found.size)}</span></p>
+        </div>
+      </div>
+    `;
+  }
+
   return {
     renderDiscusRibbon,
     renderHomePickup,
@@ -490,6 +529,7 @@ window.PSD_COMPONENTS = (() => {
     renderYouTubeSection,
     renderFaqSection,
     buildLegalModalHtml,
+    renderComingSelectedItem,
     refreshIcons
   };
 })();

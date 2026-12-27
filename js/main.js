@@ -67,7 +67,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-link]").forEach((el) => {
     const key = el.getAttribute("data-link");
     const url = resolveLink(key);
-    if (url) el.setAttribute("href", url);
+    if (!url) return;
+    el.setAttribute("href", url);
+    if (/^https?:\/\//i.test(url)) {
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    } else {
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
   });
 
   // 品種数をハードコードせず配列から自動反映
@@ -220,6 +228,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   ui.renderFaqSection(config.faqList);
+  if (typeof ui.renderComingSelectedItem === "function") {
+    ui.renderComingSelectedItem(config.discusList);
+  }
 
   document.querySelectorAll("[data-legal]").forEach((btn) => {
     btn.addEventListener("click", () => {

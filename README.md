@@ -12,6 +12,7 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 ├── index.html          # TOPページ（ファーストビュー・3つの理由・人気ピックアップ・FAQ・ゲーム・YouTube・法人導線）
 ├── catalog.html        # ラインナップ・ディスカス図鑑ページ（カテゴリー/初心者絞り込み・全品種詳細・発送/死着保証）
 ├── business.html       # 法人・業者様ページ（生体卸売のご案内・ご相談フォーム導線）
+├── store.html          # オンラインストア準備中（Coming Soon）ページ（本番オープン後に外部ストアURLへ差し替え）
 ├── css/
 │   ├── reset.css       # リセットCSS・カラー/フォントトークン定義
 │   ├── style.css       # 3ページ共通レイアウト・レスポンシブスタイル
@@ -32,8 +33,8 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 
 | `js/config.js` のキー | 用途 |
 | --- | --- |
-| `links.shopifyStore` | オンラインストアのトップURL（ヘッダー・フッター・各購入ボタン） |
-| `links.shopifyCollection` | ディスカス商品一覧ページのURL |
+| `links.shopifyStore` | オンラインストアのトップURL（現在は `./store.html` の準備中ページ。正式オープン時に本番ストアURLへ書き換えるだけで全ページ一括切替） |
+| `links.shopifyCollection` | ディスカス商品一覧ページのURL（同上） |
 | `links.gameApp` | 無料3D飼育体験ゲーム『はじめてのディスカス』のURL |
 | `links.contactForm` | 個人のお客様向けご相談・お問い合わせフォームURL（Googleフォーム等） |
 | `links.b2bForm` | 法人・業者様向け（生体卸売）ご相談フォームURL |
