@@ -1899,6 +1899,11 @@ p {
   z-index: 3;
 }
 
+.yt-banner-cta {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .yt-channel-profile {
   display: flex;
   align-items: center;
