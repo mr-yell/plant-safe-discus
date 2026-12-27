@@ -36,6 +36,20 @@ section[id] {
   color: var(--ink-primary);
 }
 
+.section--offwhite {
+  background-color: var(--bg-offwhite);
+  color: var(--ink-primary);
+}
+
+.section--offwhite .swim-fish,
+.section--reasons-aqua .swim-fish {
+  color: rgba(13, 37, 63, 0.28);
+}
+
+.section--reasons-aqua .bg-anacharis {
+  color: rgba(30, 90, 62, 0.13);
+}
+
 /* 波線ディバイダー（よなよなの里・すみだ水族館風の有機的な大波） */
 .wave-divider {
   display: block;
@@ -2569,10 +2583,17 @@ p {
   line-height: 1.6;
 }
 
-/* TOP：濃紺背景の「選ばれる3つの理由」3カード（下のおすすめ白背景と明確に区切り） */
-.section--reasons {
-  background: linear-gradient(180deg, #102D4B 0%, #0D253F 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+/* TOP：澄んだアクアブルー帯の「選ばれる3つの理由」（Hero濃紺と下のおすすめ純白の中間で明るく区切る） */
+.reasons-outer {
+  background-color: var(--bg-navy);
+  padding-top: 8px;
+}
+
+.section--reasons-aqua {
+  background: linear-gradient(180deg, #E2F2FA 0%, #EAF5FA 100%);
+  color: var(--ink-primary);
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
 }
 
 .reasons-grid {
@@ -2587,19 +2608,18 @@ p {
   overflow: hidden;
   padding: 26px 22px 22px;
   border-radius: 16px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: 0 16px 34px -18px rgba(4, 14, 24, 0.58);
+  background-color: #FFFFFF;
+  border: var(--border-craft);
+  box-shadow: 0 12px 26px -16px rgba(13, 37, 63, 0.22);
   display: flex;
   flex-direction: column;
   gap: 12px;
+  cursor: default;
   transition:
-    transform 0.38s var(--ease-calm),
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.35s ease;
+    transform 0.36s var(--ease-calm),
+    border-color 0.28s ease,
+    box-shadow 0.34s ease,
+    opacity 0.28s ease;
 }
 
 /* カード上端をスッと走るオレンジアクセントライン */
@@ -2609,16 +2629,24 @@ p {
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
+  height: 4px;
   background: linear-gradient(90deg, var(--brand-gold) 0%, var(--brand-gold-soft) 100%);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.65s var(--ease-calm);
-  transition-delay: calc(var(--reveal-delay, 0s) + 0.18s);
+  transition-delay: calc(var(--reveal-delay, 0s) + 0.16s);
 }
 
 .reason-card.is-visible::before {
   transform: scaleX(1);
+}
+
+.reason-card__head,
+.reason-card__title,
+.reason-card__text,
+.reason-card__meta {
+  position: relative;
+  z-index: 2;
 }
 
 .reason-card__head {
@@ -2637,19 +2665,18 @@ p {
   border-radius: 50%;
   background-color: var(--brand-gold);
   color: var(--ink-primary);
+  border: 1.5px solid var(--ink-primary);
   font-weight: 700;
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
-  box-shadow: 0 6px 14px -6px rgba(241, 158, 62, 0.72);
-  transition: transform 0.32s var(--ease-calm);
+  transition: transform 0.32s var(--ease-calm), background-color 0.25s ease;
 }
 
-/* 番号バッジ外側のやわらかな水紋リング */
 .reason-card__num::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -5px;
   border-radius: 50%;
   border: 1.5px solid rgba(241, 158, 62, 0.55);
   pointer-events: none;
@@ -2659,32 +2686,34 @@ p {
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--brand-gold-soft);
+  color: var(--brand-green-accent);
 }
 
 .reason-card__title {
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.48;
-  color: #FFFFFF;
+  color: var(--ink-primary);
 }
 
 .reason-card__text {
   font-size: 0.89rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--ink-secondary);
   line-height: 1.82;
 }
 
 .reason-card__meta {
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px dashed var(--line-hairline);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--brand-gold);
+  color: var(--brand-green);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  align-self: flex-start;
+  transition: color 0.25s ease, transform 0.28s var(--ease-calm);
 }
 
 .reason-card__meta::before {
@@ -2694,6 +2723,83 @@ p {
   border-radius: 50%;
   background-color: var(--brand-gold);
   flex-shrink: 0;
+}
+
+/* 各理由カードの固有ホバー装飾モチーフ */
+.reason-card__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 28%, rgba(241, 158, 62, 0.16) 48%, rgba(255, 255, 255, 0.65) 52%, transparent 72%);
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+}
+
+.reason-card__motif {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1;
+  pointer-events: none;
+  color: rgba(13, 37, 63, 0.08);
+  transition: transform 0.45s var(--ease-calm), color 0.35s ease, opacity 0.35s ease;
+}
+
+.reason-card__motif--play svg {
+  width: 68px;
+  height: 68px;
+}
+
+.reason-card__motif--discus {
+  right: 8px;
+  bottom: 6px;
+}
+
+.reason-card__motif--discus svg {
+  width: 82px;
+  height: auto;
+}
+
+.reason-card__motif--plant {
+  right: 10px;
+  bottom: -6px;
+  color: rgba(30, 90, 62, 0.1);
+  transform-origin: bottom center;
+}
+
+.reason-card__motif--plant svg {
+  width: 44px;
+  height: auto;
+}
+
+/* カード03ホバー時の浄化バブル */
+.reason-card__bubbles {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  width: 56px;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.reason-bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(36, 122, 78, 0.55);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(145, 218, 245, 0.25));
+  opacity: 0;
+}
+
+.reason-bubble--1 { left: 8px; width: 9px; height: 9px; }
+.reason-bubble--2 { left: 26px; width: 12px; height: 12px; }
+.reason-bubble--3 { left: 40px; width: 7px; height: 7px; }
+
+/* 濃紺セクション上のFAQ相談ボックス */
+.faq-consult-box--on-navy {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
 }
 
 /* TOP：人気・初心者おすすめディスカス 4品種ピックアップ */

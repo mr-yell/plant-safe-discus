@@ -369,7 +369,7 @@
   will-change: transform;
 }
 
-/* 10. 選ばれる3つの理由：段階浮上＆水紋リング＆ホバー躍動（100% GPU transform/opacity） */
+/* 10. 選ばれる3つの理由：段階浮上＆3カード固有のカーソルホバーアニメーション */
 .reason-card[data-reveal] {
   transform: translate3d(0, 30px, 0) scale(0.97);
 }
@@ -384,11 +384,55 @@
     opacity: 0.72;
   }
   70% {
-    transform: scale(1.26);
+    transform: scale(1.28);
     opacity: 0;
   }
   100% {
-    transform: scale(1.26);
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes reasonShimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(130%, 0, 0);
+  }
+}
+
+@keyframes cardDiscusSwim {
+  0% {
+    transform: translate3d(-12px, 4px, 0) rotate(-3deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) rotate(2deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-12px, 4px, 0) rotate(-3deg) scale(1.04);
+  }
+}
+
+@keyframes cardPlantDance {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  50% {
+    transform: rotate(9deg) scale(1.1);
+  }
+}
+
+@keyframes cardBubbleUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-6px, -88px, 0) scale(1.15);
     opacity: 0;
   }
 }
@@ -399,15 +443,61 @@
 }
 
 @media (hover: hover) {
+  /* フォーカスした1枚を際立たせ、他2枚をわずかに落ち着かせる */
+  .reasons-grid:hover .reason-card.is-visible:not(:hover) {
+    transition-delay: 0s;
+    opacity: 0.84;
+  }
+
   .reason-card.is-visible:hover {
     transition-delay: 0s;
-    transform: translate3d(0, -6px, 0);
-    border-color: rgba(241, 158, 62, 0.82);
-    box-shadow: 0 22px 42px -18px rgba(4, 14, 24, 0.72);
+    transform: translate3d(0, -10px, 0) scale(1.015);
+    border-color: var(--brand-gold);
+    box-shadow: 0 22px 42px -18px rgba(13, 37, 63, 0.32);
   }
 
   .reason-card.is-visible:hover .reason-card__num {
-    transform: scale(1.1) rotate(-4deg);
+    transform: scale(1.14) rotate(-6deg);
+    background-color: var(--brand-gold-soft);
+  }
+
+  .reason-card.is-visible:hover .reason-card__meta {
+    color: var(--brand-amber-dark);
+    transform: translate3d(4px, 0, 0);
+  }
+
+  /* 01: 水面シマー光が斜めに走り、再生モチーフが躍動 */
+  .reason-card--youtube:hover .reason-card__shimmer {
+    animation: reasonShimmerSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .reason-card--youtube:hover .reason-card__motif--play {
+    color: rgba(241, 158, 62, 0.38);
+    transform: scale(1.2) rotate(-7deg) translate3d(-4px, -4px, 0);
+  }
+
+  /* 02: 背ビレ・尾ビレ付きディスカスが優雅に前へ泳ぎ出す */
+  .reason-card--price:hover .reason-card__motif--discus {
+    color: rgba(241, 158, 62, 0.34);
+    animation: cardDiscusSwim 2.2s ease-in-out infinite;
+  }
+
+  /* 03: アナカリス水草が水流で揺らぎ、澄んだ浄化バブルが昇る */
+  .reason-card--filter:hover .reason-card__motif--plant {
+    color: rgba(36, 122, 78, 0.34);
+    animation: cardPlantDance 1.8s ease-in-out infinite;
+  }
+
+  .reason-card--filter:hover .reason-bubble--1 {
+    animation: cardBubbleUp 1.5s ease-out infinite;
+  }
+
+  .reason-card--filter:hover .reason-bubble--2 {
+    animation: cardBubbleUp 1.8s ease-out 0.25s infinite;
+  }
+
+  .reason-card--filter:hover .reason-bubble--3 {
+    animation: cardBubbleUp 1.4s ease-out 0.55s infinite;
   }
 }
 
@@ -539,7 +629,11 @@
   .tank-fish-lane--left,
   .anacharis-sway,
   .ribbon-track,
-  .reason-card.is-visible .reason-card__num::after {
+  .reason-card.is-visible .reason-card__num::after,
+  .reason-card--youtube:hover .reason-card__shimmer,
+  .reason-card--price:hover .reason-card__motif--discus,
+  .reason-card--filter:hover .reason-card__motif--plant,
+  .reason-card--filter:hover .reason-bubble {
     animation: none;
   }
 
