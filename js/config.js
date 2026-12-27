@@ -295,7 +295,9 @@ window.PSD_CONFIG = {
     }
   ],
 
-  // YouTube水族館 紹介動画リスト（TOPページでは pickupHome: true の代表2本を表示）
+  // YouTube水族館 紹介動画リスト
+  // ※videoId を設定すると YouTube の実際のサムネイル（maxresdefault → hqdefault）が自動表示されます。
+  //   thumbnail は万が一の通信エラー時のフォールバック画像です。TOPでは pickupHome: true の2本を表示。
   youtubeVideos: [
     {
       id: "yt-chibi-1year",

@@ -283,7 +283,7 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 3. YouTube水族館コーナー描画
+   * 3. YouTube水族館コーナー描画（実動画サムネイル自動取得＋安全フォールバック）
    */
   function renderYouTubeSection(videos, channelUrl, options = {}) {
     const gridEl = document.getElementById("youtube-grid");
@@ -294,11 +294,21 @@ window.PSD_COMPONENTS = (() => {
     gridEl.innerHTML = list
       .map((video, idx) => {
         const delay = (idx * 0.08).toFixed(2);
+        const primaryThumb = video.videoId
+          ? `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/maxresdefault.jpg`
+          : safeImageUrl(video.thumbnail);
+        const hqThumb = video.videoId
+          ? `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`
+          : "";
+        const localFallback = safeImageUrl(video.thumbnail);
+
         return `
           <article class="yt-card" data-reveal style="--reveal-delay: ${delay}s;">
             <div class="yt-thumb" data-yt-card="${escapeHtml(video.id)}" role="button" tabindex="0" aria-label="${escapeHtml(video.title)} を再生・視聴する">
               <img
-                src="${safeImageUrl(video.thumbnail)}"
+                src="${primaryThumb}"
+                data-yt-hq="${escapeHtml(hqThumb)}"
+                data-yt-fallback="${escapeHtml(localFallback)}"
                 alt="${escapeHtml(video.title)}"
                 loading="lazy"
                 decoding="async"
@@ -308,10 +318,12 @@ window.PSD_COMPONENTS = (() => {
                   <i data-lucide="play" aria-hidden="true"></i>
                 </span>
               </div>
-              <span class="yt-duration">${escapeHtml(video.duration)}</span>
             </div>
             <div class="yt-body">
-              <p class="yt-meta">${escapeHtml(video.tag)}</p>
+              <div class="yt-meta-row">
+                <p class="yt-meta">${escapeHtml(video.tag)}</p>
+                <span class="yt-badge-inline">${escapeHtml(video.duration)}</span>
+              </div>
               <h3 class="yt-title">${escapeHtml(video.title)}</h3>
               <p class="yt-summary">${escapeHtml(video.summary)}</p>
             </div>
@@ -322,6 +334,29 @@ window.PSD_COMPONENTS = (() => {
         `;
       })
       .join("");
+
+    // maxresdefault が未生成（404 または 120x90 ダミー画像）の場合は hqdefault → ローカル画像へ自動切替
+    gridEl.querySelectorAll(".yt-thumb img").forEach((img) => {
+      const switchFallback = () => {
+        const stage = img.getAttribute("data-fb-stage") || "0";
+        const hq = img.getAttribute("data-yt-hq");
+        const local = img.getAttribute("data-yt-fallback");
+        if (stage === "0" && hq) {
+          img.setAttribute("data-fb-stage", "1");
+          img.src = hq;
+        } else if (stage !== "2" && local) {
+          img.setAttribute("data-fb-stage", "2");
+          img.src = local;
+        }
+      };
+
+      img.addEventListener("error", switchFallback);
+      img.addEventListener("load", () => {
+        if ((img.getAttribute("data-fb-stage") || "0") === "0" && img.naturalWidth <= 120) {
+          switchFallback();
+        }
+      });
+    });
 
     list.forEach((video) => {
       const thumb = gridEl.querySelector(`[data-yt-card="${video.id}"]`);
