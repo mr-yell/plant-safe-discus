@@ -1,0 +1,115 @@
+/* ==========================================================================
+ * Plant Safe Discus — Reset & Design Tokens
+ * すみだ水族館 × よなよなの里 × YouTube水族館アイコンオレンジ（#F19E3E）
+ * ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* カラーパレット（濃紺 × 純白 × YouTube水族館オレンジ #F19E3E） */
+  --bg-navy: #0D253F;            /* 深い水族館ネイビー */
+  --bg-navy-deep: #081A2C;       /* 水底ネイビー */
+  --bg-ocean: #17496C;           /* 中層アクアブルー */
+  --bg-white: #FFFFFF;           /* 純白 */
+  --bg-offwhite: #FBF9F6;        /* 温かみのあるオフホワイト */
+  --bg-water: #EAF5FA;           /* 淡いアクアブルー */
+  --bg-cream: #FFF3E2;           /* オレンジに調和する温かなクリーム枠 */
+
+  --brand-green: #1E5A3E;        /* 水草グリーン */
+  --brand-green-accent: #247A4E; /* 英字ラベル用ボタニカルグリーン */
+  --brand-gold: #F19E3E;         /* YouTube水族館アイコンの実色オレンジ */
+  --brand-gold-soft: #F9B86B;    /* ホバー・明るいオレンジ */
+  --brand-gold-footer: #EE9A3A;  /* フッターの温かなオレンジ波帯 */
+  --brand-amber: #D97706;        /* 濃いアンバーアクセント */
+  --brand-amber-dark: #B45309;
+
+  --ink-primary: #0F2332;        /* 主文字＆2pxクラフト枠線 */
+  --ink-secondary: #3A5062;      /* 補足本文 */
+  --ink-muted: #5C7283;          /* キャプション */
+  --ink-inverse: #FFFFFF;        /* 暗背景上の白文字 */
+
+  /* 枠線・シャドウ */
+  --border-craft: 2px solid #0F2332;
+  --line-hairline: rgba(15, 35, 50, 0.14);
+  --line-light: rgba(255, 255, 255, 0.22);
+  --shadow-float: 0 14px 36px -14px rgba(8, 26, 44, 0.38);
+  --shadow-card: 0 10px 24px -14px rgba(15, 35, 50, 0.22);
+
+  /* タイポグラフィ */
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-hand: "Klee One", "Zen Kaku Gothic New", cursive;
+
+  /* レイアウト */
+  --container-max: 1080px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink-primary);
+  background-color: var(--bg-navy);
+  line-height: 1.82;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--brand-gold);
+  outline-offset: 3px;
+}

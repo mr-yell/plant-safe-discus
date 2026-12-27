@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Safe Discus | YouTube水族館が届けるディスカス専門店</title>
+  <meta name="description" content="ディスカスをもっと身近に、もっと自由に。YouTube水族館が届けるディスカス専門店「Plant Safe Discus」。ゆったり泳ぐ存在感と、少しずつ色づく楽しさを初めての方にも。">
+
+  <!-- Google Fonts（Zen Kaku Gothic New / Shippori Mincho / Klee One） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/reset.css?v=12">
+  <link rel="stylesheet" href="./css/style.css?v=12">
+  <link rel="stylesheet" href="./css/motion.css?v=12">
+</head>
+<body>
+  <!-- ======================================================================
+       共通SVG定義（本物のディスカス体型シルエット・アナカリス水草シルエット）
+       ※ディスカス本体は「右向き（口が右・尾が左）」で定義し、進行方向と完全一致
+       ====================================================================== -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <!-- 右向きディスカスシルエット（円盤体＋長い腹ビレ＋丸尾＋目の抜き） -->
+      <symbol id="discus-silhouette" viewBox="0 0 128 118">
+        <path fill-rule="evenodd" d="M22,50 C28,20 52,6 76,10 C96,14 109,28 117,45 L122,49 L117,54 C110,72 95,86 73,90 C50,94 28,80 22,58 L6,66 Q12,54 6,42 Z M99,42 A3.2,3.2 0 1,0 99,48.4 A3.2,3.2 0 1,0 99,42 Z" />
+        <!-- ディスカス特有の長く伸びる腹ビレ -->
+        <path d="M84,86 C72,98 60,107 44,113 C58,104 68,96 75,87 Z" />
+      </symbol>
+
+      <!-- アナカリス（オオカナダモ）の水草シルエット -->
+      <symbol id="anacharis-silhouette" viewBox="0 0 84 220">
+        <path d="M42,220 C40,175 45,120 41,16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <g fill="currentColor">
+          <!-- 上部 -->
+          <path d="M41,28 C30,22 20,24 14,31 C24,32 33,31 41,30 Z" />
+          <path d="M41,28 C52,20 62,22 68,28 C58,30 49,30 41,30 Z" />
+          <path d="M41,46 C28,40 16,42 10,50 C22,51 32,50 41,48 Z" />
+          <path d="M41,46 C54,38 66,40 73,47 C61,49 51,49 41,48 Z" />
+          <!-- 中部 -->
+          <path d="M42,68 C27,61 15,64 8,73 C21,74 32,72 42,70 Z" />
+          <path d="M42,68 C57,60 69,63 76,71 C63,73 52,72 42,70 Z" />
+          <path d="M42,92 C26,86 14,90 7,99 C20,99 32,97 42,94 Z" />
+          <path d="M42,92 C58,85 70,88 78,97 C64,98 53,97 42,94 Z" />
+          <path d="M42,118 C27,112 15,115 9,124 C21,125 32,123 42,120 Z" />
+          <path d="M42,118 C57,111 69,114 76,123 C63,124 52,122 42,120 Z" />
+          <!-- 下部 -->
+          <path d="M42,146 C28,140 17,144 11,152 C23,153 33,151 42,148 Z" />
+          <path d="M42,146 C56,139 67,142 74,151 C62,152 52,150 42,148 Z" />
+          <path d="M42,174 C30,169 20,172 15,180 C25,180 34,179 42,176 Z" />
+          <path d="M42,174 C54,168 64,171 70,179 C59,179 50,178 42,176 Z" />
+          <path d="M42,198 C32,194 24,196 19,203 C28,203 35,202 42,200 Z" />
+          <path d="M42,198 C52,193 60,196 66,202 C56,202 49,201 42,200 Z" />
+        </g>
+      </symbol>
+      <!-- 180cm水槽・上部アナカリス濾過槽（正面：LEDで明るく光る横長のアナカリス層） -->
+      <symbol id="overhead-anacharis-trough" viewBox="0 0 600 48" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="troughWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DDFB9E" stop-opacity="0.92" />
+            <stop offset="55%" stop-color="#6DD05B" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#277738" stop-opacity="0.95" />
+          </linearGradient>
+          <radialGradient id="ledGlow" cx="50%" cy="0%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+            <stop offset="55%" stop-color="#E6FFB0" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="600" height="48" fill="url(#troughWater)" />
+        <!-- ぎっしり揺らぐアナカリスの茎と細葉 -->
+        <g stroke="#1E6B32" stroke-width="2" fill="#3AA34B" opacity="0.72">
+          <path d="M-10,36 C40,12 95,42 150,18 C205,38 265,10 325,30 C385,10 445,38 505,16 C550,32 585,18 615,28 L615,48 L-10,48 Z" />
+          <path d="M-10,24 C30,40 75,14 130,32 C185,12 240,36 298,18 C355,36 418,12 478,32 C535,14 575,34 615,20" fill="none" stroke="#8CF078" stroke-width="2.4" opacity="0.85" />
+          <path d="M12,14 Q36,34 68,18 T132,20 T198,22 T266,18 T334,22 T404,16 T474,22 T544,16 T596,24" fill="none" stroke="#185528" stroke-width="2.2" opacity="0.65" />
+        </g>
+        <!-- アナカリスの細かい輪生葉テクスチャ -->
+        <g fill="#B6F98F" opacity="0.7">
+          <ellipse cx="42" cy="18" rx="9" ry="3" transform="rotate(-18 42 18)" />
+          <ellipse cx="96" cy="24" rx="10" ry="3" transform="rotate(14 96 24)" />
+          <ellipse cx="154" cy="16" rx="9" ry="3" transform="rotate(-12 154 16)" />
+          <ellipse cx="212" cy="26" rx="11" ry="3" transform="rotate(16 212 26)" />
+          <ellipse cx="274" cy="17" rx="10" ry="3" transform="rotate(-15 274 17)" />
+          <ellipse cx="332" cy="25" rx="10" ry="3" transform="rotate(12 332 25)" />
+          <ellipse cx="394" cy="16" rx="9" ry="3" transform="rotate(-16 394 16)" />
+          <ellipse cx="456" cy="24" rx="11" ry="3" transform="rotate(14 456 24)" />
+          <ellipse cx="518" cy="17" rx="10" ry="3" transform="rotate(-14 518 17)" />
+          <ellipse cx="568" cy="23" rx="9" ry="3" transform="rotate(15 568 23)" />
+        </g>
+        <!-- 上部2灯のLEDスポット光 -->
+        <ellipse cx="175" cy="4" rx="125" ry="34" fill="url(#ledGlow)" />
+        <ellipse cx="425" cy="4" rx="125" ry="34" fill="url(#ledGlow)" />
+        <!-- 透明アクリル槽の下縁ガラスライン -->
+        <rect x="0" y="42" width="600" height="6" fill="rgba(220, 250, 232, 0.55)" />
+        <line x1="0" y1="47.5" x2="600" y2="47.5" stroke="rgba(255, 255, 255, 0.72)" stroke-width="1" />
+      </symbol>
+
+      <!-- 正面構図の中央・流木＋アヌビアス活着モチーフ -->
+      <symbol id="center-driftwood" viewBox="0 0 280 90">
+        <!-- 流木の枝ぶり（中央から左右へ自然に伸びる） -->
+        <path d="M22,74 C58,72 90,64 120,56 C106,46 92,38 74,30 C96,35 114,42 132,50 C142,36 154,24 170,15 C160,28 152,40 148,52 C176,56 212,64 258,74 C216,74 182,70 154,68 C144,74 132,76 118,74 C88,75 56,77 22,74 Z" fill="#5A4230" opacity="0.88" />
+        <path d="M52,72 C92,66 126,56 156,42" stroke="#7A5B42" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.7" />
+        <!-- 流木中央に茂るアヌビアス（丸みのある濃い緑の葉群） -->
+        <g opacity="0.88">
+          <ellipse cx="116" cy="48" rx="13" ry="7" transform="rotate(-24 116 48)" fill="#2F7D3E" />
+          <ellipse cx="132" cy="42" rx="14" ry="8" transform="rotate(-8 132 42)" fill="#45A152" />
+          <ellipse cx="148" cy="46" rx="13" ry="7.5" transform="rotate(18 148 46)" fill="#2B7439" />
+          <ellipse cx="162" cy="54" rx="12" ry="6.5" transform="rotate(28 162 54)" fill="#3F964B" />
+          <ellipse cx="102" cy="56" rx="11" ry="6" transform="rotate(-32 102 56)" fill="#398B45" />
+          <ellipse cx="138" cy="54" rx="14" ry="7" transform="rotate(4 138 54)" fill="#58BA61" />
+          <ellipse cx="124" cy="58" rx="11" ry="6" transform="rotate(-12 124 58)" fill="#266832" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       1. ヘッダー（アナカリスモチーフの白ロゴキャップ＋アイコン付きボタン）
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar-wrap">
+      <div class="header-pill">
+        <!-- 白ロゴキャップ（前のすっきりしたディスカス幾何学アイコン） -->
+        <a href="#top" class="header-logo-cap" aria-label="Plant Safe Discus トップへ">
+          <svg class="header-logo-cap__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 18L17 7L26 18L17 29L5 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M26 18L33 11V25L26 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M12 18C15 15 19 15 22 18" stroke="#F19E3E" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="13" cy="15.5" r="1.3" fill="currentColor" />
+          </svg>
+          <span class="header-logo-cap__text">
+            <span class="header-logo-cap__name">Plant Safe Discus</span>
+            <span class="header-logo-cap__sub">DISCUS SPECIALTY</span>
+          </span>
+        </a>
+
+        <!-- PCナビゲーション -->
+        <nav class="header-nav" aria-label="メインナビゲーション">
+          <a class="header-nav__link" href="#discus">
+            <i data-lucide="fish" aria-hidden="true"></i>
+            <span>お迎えする</span>
+          </a>
+          <a class="header-nav__link" href="#game">
+            <i data-lucide="gamepad-2" aria-hidden="true"></i>
+            <span>ゲーム体験</span>
+          </a>
+          <a class="header-nav__link" href="#youtube">
+            <i data-lucide="play-circle" aria-hidden="true"></i>
+            <span>YouTube水族館</span>
+          </a>
+          <a class="header-nav__link" href="#b2b">
+            <i data-lucide="building-2" aria-hidden="true"></i>
+            <span>法人様へ</span>
+          </a>
+        </nav>
+
+        <!-- 右側：クリック可能なYouTube水族館チャンネルアイコン ＋ オンラインストア -->
+        <div class="header-pill-right">
+          <a
+            class="header-yt-btn yt-avatar-link"
+            data-link="youtubeChannel"
+            href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube水族館 公式チャンネルを開く"
+            title="YouTube水族館 公式チャンネルへ"
+          >
+            <img
+              class="yt-avatar-img"
+              src="./images/youtube-channel-icon.png"
+              alt="YouTube水族館 チャンネルアイコン"
+            >
+            <span class="header-yt-btn__label">YouTube</span>
+          </a>
+
+          <a class="header-store-btn" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストア</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 外部CDN非依存・確実に開く角丸メニューボタン -->
+      <button class="header-menu-sq" id="menu-open" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 右端追従タブ（PCのみ） -->
+  <a class="side-sticky-tab" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer" aria-label="オンラインストアを見る">
+    <span class="side-sticky-tab__badge">公式通販</span>
+    <span class="side-sticky-tab__label">ディスカス<br>お迎え ▶</span>
+    <img src="./images/Image%2012.jpeg" alt="" loading="lazy" decoding="async">
+  </a>
+
+  <!-- PC提案用：ワンクリックでスマホ表示プレビューへ切替（スマホ実機・iframe内では自動非表示） -->
+  <a class="view-switch-fab" id="view-switch-fab" href="./mobile-preview.html" aria-label="スマホ表示プレビューに切り替え">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+      <line x1="12" y1="18" x2="12.01" y2="18"></line>
+    </svg>
+    <span>スマホ表示に切替</span>
+  </a>
+
+  <!-- スライドメニュー背景オーバーレイ（クリックで閉じる） -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- PC・モバイル共通スライドメニュー -->
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="サイトメニュー" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__head">
+        <span style="font-weight: 700; font-size: 1.05rem;">Plant Safe Discus</span>
+        <button class="header-menu-sq" id="menu-close" type="button" aria-label="メニューを閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="ドロワーナビゲーション">
+        <a class="mobile-drawer__link" href="#philosophy">
+          <span class="mobile-drawer__link-left"><i data-lucide="heart" aria-hidden="true"></i><span>わたしたちの想い</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#story">
+          <span class="mobile-drawer__link-left"><i data-lucide="sparkles" aria-hidden="true"></i><span>選ばれる3つの理由</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#discus">
+          <span class="mobile-drawer__link-left"><i data-lucide="fish" aria-hidden="true"></i><span>ディスカス図鑑</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#game">
+          <span class="mobile-drawer__link-left"><i data-lucide="gamepad-2" aria-hidden="true"></i><span>ディスカス飼育体験アプリ</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#youtube">
+          <span class="mobile-drawer__link-left"><i data-lucide="play-circle" aria-hidden="true"></i><span>YouTube水族館</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#community">
+          <span class="mobile-drawer__link-left"><i data-lucide="book-open" aria-hidden="true"></i><span>読み物・みんなの広場</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#b2b">
+          <span class="mobile-drawer__link-left"><i data-lucide="building-2" aria-hidden="true"></i><span>法人・業者様へ</span></span><span>→</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer__foot">
+      <a class="drawer-yt-card yt-avatar-link" data-link="youtubeChannel" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0" target="_blank" rel="noopener noreferrer">
+        <img class="yt-avatar-img" src="./images/youtube-channel-icon.png" alt="YouTube水族館">
+        <div>
+          <p style="font-weight: 700; font-size: 0.95rem;">YouTube水族館 公式チャンネル</p>
+          <p style="font-size: 0.8rem; opacity: 0.84;">クリックして動画を見る →</p>
+        </div>
+      </a>
+      <a class="btn btn--amber" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span>オンラインストアを見る</span>
+        <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ====================================================================
+         2. ファーストビュー（没入型Hero＋水面の光ゆらぎ＋馴染むYouTubeカード）
+         ==================================================================== -->
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          class="hero-bg-img"
+          id="hero-bg-img"
+          src="./images/hero-youtube-tank.jpg"
+          alt="澄んだ水槽の中を優雅に群泳する色とりどりのディスカス"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <!-- 水面の光ゆらぎ＆水中気泡レイヤー -->
+      <div class="water-ambient" aria-hidden="true">
+        <div class="water-caustics"></div>
+        <span class="water-bubble" style="left: 12%; width: 10px; height: 10px; --b-dur: 9s; --b-delay: 0s;"></span>
+        <span class="water-bubble" style="left: 28%; width: 6px; height: 6px; --b-dur: 12s; --b-delay: 2.5s;"></span>
+        <span class="water-bubble" style="left: 64%; width: 12px; height: 12px; --b-dur: 11s; --b-delay: 1.2s;"></span>
+        <span class="water-bubble" style="left: 82%; width: 8px; height: 8px; --b-dur: 8.5s; --b-delay: 3.4s;"></span>
+        <span class="water-bubble" style="left: 91%; width: 14px; height: 14px; --b-dur: 13s; --b-delay: 0.6s;"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-emblem-block">
+          <div class="hero-brand-lockup">
+            <!-- ディスカス幾何学シンボル -->
+            <svg class="hero-brand-lockup__svg" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M5 22L20 9L31 22L20 35L5 22Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M31 22L40 13V31L31 22Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M13 22C17 18.5 22 18.5 26 22" stroke="#F19E3E" stroke-width="2" stroke-linecap="round" />
+              <circle cx="15" cy="19" r="1.5" fill="#FFFFFF" />
+            </svg>
+            <div>
+              <p class="hero-brand-lockup__title">Plant Safe Discus</p>
+              <p class="hero-brand-lockup__by">BY YOUTUBE AQUARIUM</p>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            ディスカスをもっと身近に、<br>もっと自由に。
+          </h1>
+          <p class="hero-sub">
+            YouTube水族館が届ける、ディスカス専門店。<br>
+            ゆったり泳ぐ存在感も、少しずつ色づく楽しさも。<br>
+            初めてのディスカス飼育、ここから始めてみませんか。
+          </p>
+        </div>
+
+        <div class="hero-bottom">
+          <!-- 左下：波打つオレンジメインCTA（アイコン付）＋半透明クイックタイル -->
+          <div class="hero-actions">
+            <a class="wave-btn" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span>ディスカスをのぞいてみる</span>
+              <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+            </a>
+            <div class="hero-quick-row">
+              <a class="hero-tile-btn" href="#game">
+                <i data-lucide="gamepad-2" aria-hidden="true"></i>
+                <span>無料でゲーム体験</span>
+              </a>
+              <a class="hero-tile-btn" href="#discus">
+                <i data-lucide="fish" aria-hidden="true"></i>
+                <span>ディスカス図鑑</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右下：正面から見た180cm上部アナカリス濾過＆中央流木ディスカス水槽カード -->
+          <a
+            class="hero-channel-card yt-avatar-link"
+            data-link="youtubeChannel"
+            href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube水族館 チャンネルへ移動"
+          >
+            <!-- 上部：LEDで明るく光るアナカリス上部濾過槽 -->
+            <span class="mini-tank__trough" aria-hidden="true">
+              <svg viewBox="0 0 600 48" preserveAspectRatio="none">
+                <use href="#overhead-anacharis-trough"></use>
+              </svg>
+            </span>
+
+            <!-- 水槽内部：中央の流木＋アヌビアス＋泳ぐディスカス＋底面ガラス反射＋気泡 -->
+            <span class="mini-tank__interior" aria-hidden="true">
+              <span class="mini-tank__light-rays"></span>
+              <svg class="mini-tank__driftwood" viewBox="0 0 280 90">
+                <use href="#center-driftwood"></use>
+              </svg>
+              <!-- 水槽内を頭から優雅に泳ぐ色とりどりのディスカス（100% GPU transform） -->
+              <span class="tank-fish-lane tank-fish-lane--right" style="top: 30%; --tf-dur: 16s; --tf-delay: -5s; --tf-op: 0.52;">
+                <svg class="tank-fish-svg" style="width: 34px;" viewBox="0 0 128 118" fill="#F19E3E"><use href="#discus-silhouette"></use></svg>
+              </span>
+              <span class="tank-fish-lane tank-fish-lane--left" style="top: 52%; --tf-dur: 19s; --tf-delay: -11s; --tf-op: 0.46;">
+                <svg class="tank-fish-svg" style="width: 28px;" viewBox="0 0 128 118" fill="#6CC7E8"><use href="#discus-silhouette"></use></svg>
+              </span>
+              <span class="tank-fish-lane tank-fish-lane--right" style="top: 66%; --tf-dur: 22s; --tf-delay: -14s; --tf-op: 0.44;">
+                <svg class="tank-fish-svg" style="width: 24px;" viewBox="0 0 128 118" fill="#E86F3A"><use href="#discus-silhouette"></use></svg>
+              </span>
+              <span class="mini-tank__glass-floor"></span>
+              <span class="water-bubble" style="left: 16%; width: 5px; height: 5px; --b-dur: 6.5s; --b-delay: 0.2s;"></span>
+              <span class="water-bubble" style="left: 86%; width: 6px; height: 6px; --b-dur: 7.8s; --b-delay: 1.4s;"></span>
+            </span>
+
+            <!-- 前面：YouTube水族館アイコン＆チャンネル情報 -->
+            <span class="hero-channel-card__body">
+              <img
+                class="yt-avatar-img hero-channel-card__fg"
+                src="./images/youtube-channel-icon.png"
+                alt="YouTube水族館 チャンネルアイコン"
+              >
+              <span class="hero-channel-card__fg" style="display:block;">
+                <span class="hero-channel-card__top">
+                  <span class="yt-red-pill">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="5,3 13,8 5,13"></polygon></svg>
+                    <span>YouTube</span>
+                  </span>
+                  <span class="hero-channel-card__handle">@youtube水族館</span>
+                </span>
+                <span class="hero-channel-card__name" style="display:block;">YouTube水族館</span>
+                <span class="hero-channel-card__note" style="display:block;">ディスカス水槽の日常や飼育のコツを発信中</span>
+                <span class="hero-channel-card__pill">
+                  <svg viewBox="0 0 16 16" fill="currentColor" style="width:11px;height:11px;" aria-hidden="true"><polygon points="4,3 13,8 4,13"></polygon></svg>
+                  <span>チャンネルを見る</span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3A. 「わたしたちの想い」白角丸パネル＋ディスカス写真リボン
+         ==================================================================== -->
+    <section class="statement-wrap" id="philosophy">
+      <div class="statement-panel">
+        <div class="container">
+          <div class="statement-grid" data-reveal>
+            <div class="statement-emblem">
+              <!-- ディスカス幾何学シンボル -->
+              <svg class="statement-emblem__svg" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+                <path d="M8 36L32 14L50 36L32 58L8 36Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M50 36L65 21V51L50 36Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M20 36C27 30 35 30 42 36" stroke="#F19E3E" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="24" cy="31" r="2.2" fill="currentColor" />
+              </svg>
+              <div>
+                <p class="statement-emblem__title">Plant Safe Discus</p>
+                <p class="statement-emblem__sub">BY YOUTUBE AQUARIUM</p>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="statement-heading">わたしたちの想い</h2>
+              <p class="statement-text">
+                「ディスカスは高価で、飼育も難しい」——そんな高いハードルを、始めやすい適正価格と続けやすい飼育スタイルでほどいていく。見る・遊ぶ・育てる楽しさがぜんぶつながる、ディスカスの入り口となる専門店です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 水平ディスカス写真リボン -->
+        <div class="ribbon-viewport" aria-label="取り扱いディスカス一覧リボン">
+          <div class="ribbon-track" id="discus-ribbon"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 白パネル → 濃紺の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-white);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,34 C380,4 760,64 1160,24 C1310,10 1390,26 1440,32 L1440,70 L0,70 Z" fill="rgba(13, 37, 63, 0.25)"></path>
+        <path class="wave-layer--front" d="M0,26 C360,70 760,-4 1140,38 C1290,54 1380,38 1440,28 L1440,70 L0,70 Z" fill="#0D253F"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         3B. ストーリー・選ばれる理由（Sticky 2カラム＋正方向ディスカス＆アナカリス背景）
+         ==================================================================== -->
+    <section class="section section--navy" id="story">
+      <!-- 頭から優雅に泳ぐディスカスシルエット＋ゆらぐアナカリス＋気泡 -->
+      <div class="water-ambient" aria-hidden="true">
+        <div class="water-caustics"></div>
+        <svg class="swim-fish swim-fish--right" style="top: 14%; width: 96px; --fish-dur: 34s; --fish-delay: -6s; --fish-op: 0.16;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="swim-fish swim-fish--left" style="top: 62%; width: 76px; --fish-dur: 40s; --fish-delay: -18s; --fish-op: 0.13;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <!-- ゆらぐアナカリス背景シルエット -->
+        <svg class="bg-anacharis anacharis-sway" style="left: 2%; width: 78px; --sway-dur: 8s; --sway-delay: 0s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="left: 7%; width: 58px; --sway-dur: 6.8s; --sway-delay: -2s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="right: 3%; width: 84px; --sway-dur: 9s; --sway-delay: -3.5s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <span class="water-bubble" style="left: 8%; width: 8px; height: 8px; --b-dur: 11s; --b-delay: 1s;"></span>
+        <span class="water-bubble" style="left: 92%; width: 11px; height: 11px; --b-dur: 10s; --b-delay: 3s;"></span>
+      </div>
+
+      <div class="container">
+        <header class="yona-head" data-reveal>
+          <div class="yona-head__top">
+            <h2 class="yona-head__title">選ばれる3つの理由</h2>
+            <span class="yona-head__en">OUR STORY</span>
+          </div>
+          <div class="yona-head__split">
+            <p class="yona-head__lead-strong">
+              動画で見える安心感と、<br>無理なく続けられる飼育スタイル。
+            </p>
+            <p class="yona-head__lead-body">
+              YouTube水族館の日々の発信と実験から生まれた管理方法を、生体のコンディションと始めやすい価格にそのまま活かしています。
+            </p>
+          </div>
+        </header>
+
+        <div class="story-sticky-layout">
+          <!-- 左：スクロールに追従するクリーンな水槽写真（スタンプ・キャプション撤去済み） -->
+          <div class="story-visual-col" data-reveal>
+            <div class="story-sticky-frame">
+              <img
+                src="./images/Image%2010.jpeg"
+                alt="水草の中で泳ぐチェッカーボードピジョン"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+
+          <!-- 右：3つの理由カード -->
+          <div class="story-cards-col">
+            <article class="story-dark-card" data-reveal>
+              <div class="story-dark-card__head">
+                <span class="story-dark-card__num">01</span>
+                <span class="story-dark-card__tag">YOUTUBE AQUARIUM</span>
+              </div>
+              <h3 class="story-dark-card__title">普段の飼育の裏側まで見える安心感</h3>
+              <p class="story-dark-card__text">
+                どんな環境で育ち、どう管理されているのか。YouTube水族館の日々の動画で、良い点もつまずきやすい点も包み隠さず発信しています。顔の見える運営だからこそ、初めての1匹も安心してお迎えいただけます。
+              </p>
+              <div class="story-polaroid-row">
+                <img src="./images/Image%2013.jpeg" alt="レッドターコイズ" loading="lazy" decoding="async">
+                <p>「動画で見ていた環境から届くから、お迎え後の暮らしがイメージしやすい！」</p>
+              </div>
+            </article>
+
+            <article class="story-dark-card" data-reveal>
+              <div class="story-dark-card__head">
+                <span class="story-dark-card__num">02</span>
+                <span class="story-dark-card__tag">FAIR PRICE &amp; QUALITY</span>
+              </div>
+              <h3 class="story-dark-card__title">元気な個体を、始めやすい適正価格で</h3>
+              <p class="story-dark-card__text">
+                若魚から少しずつ色と模様が深まっていく成長こそ、ディスカス飼育の醍醐味です。余計な中間コストを抑え、目・ヒレ・体型の整った個体を手の届きやすい価格帯でご用意しています。
+              </p>
+              <div class="story-dark-card__facts">
+                <div>
+                  <p class="story-fact-val">¥3,980〜</p>
+                  <p class="story-fact-label">若魚サイズの参考価格帯</p>
+                </div>
+                <div>
+                  <p class="story-fact-val">厳選ラインアップ</p>
+                  <p class="story-fact-label">初心者向け〜ワイルド系まで</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="story-dark-card" data-reveal>
+              <div class="story-dark-card__head">
+                <span class="story-dark-card__num">03</span>
+                <span class="story-dark-card__tag">PLANT FILTER STYLE</span>
+              </div>
+              <h3 class="story-dark-card__title">アナカリスを濾過に活かす、独自の植物濾過</h3>
+              <p class="story-dark-card__text">
+                「毎日大量に水換えしないと飼えない」という常識を見直し、上部濾過槽にアナカリスを活用した植物濾過を取り入れています。エサで汚れやすい水質を水草の浄化力で穏やかに保ち、日々の手間を抑えながらベアタンク水槽で健康に育てられます。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 濃紺 → 純白の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-navy);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,30 C340,64 740,2 1140,42 C1290,56 1380,36 1440,26 L1440,70 L0,70 Z" fill="rgba(255, 255, 255, 0.28)"></path>
+        <path class="wave-layer--front" d="M0,42 C320,4 740,66 1120,24 C1280,8 1380,22 1440,34 L1440,70 L0,70 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         4. ディスカス販売エリア（品種数固定なし・アイコン付オレンジ波ボタン）
+         ==================================================================== -->
+    <section class="section section--white" id="discus">
+      <div class="water-ambient" aria-hidden="true">
+        <svg class="bg-anacharis anacharis-sway" style="right: 1.5%; width: 74px; --sway-dur: 8.5s; --sway-delay: -1s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+      </div>
+
+      <div class="container">
+        <header class="yona-head" data-reveal>
+          <div class="yona-head__top">
+            <h2 class="yona-head__title">ディスカス図鑑</h2>
+            <span class="yona-head__en">LINE UP</span>
+          </div>
+          <div class="yona-head__split">
+            <p class="yona-head__lead-strong">
+              定番ブルーダイヤからワイルド系まで、<br>水槽を彩る人気品種をご紹介。
+            </p>
+            <p class="yona-head__lead-body">
+              カテゴリーや「初心者おすすめ」から絞り込めます。気になるカードを押すと、特徴や飼育水温の目安をご覧いただけます。
+            </p>
+          </div>
+        </header>
+
+        <!-- フィルター -->
+        <div class="catalog-controls" data-reveal>
+          <div class="filter-tabs" role="tablist" aria-label="品種カテゴリー">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">すべて</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="blue">ブルー系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="red">レッド系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="pigeon">ピジョン・模様系</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="special">イエロー・白・ワイルド</button>
+          </div>
+
+          <div class="filter-sub">
+            <button class="beginner-toggle" id="beginner-toggle" type="button" aria-pressed="false">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>初心者おすすめのみ</span>
+            </button>
+            <span class="catalog-count" id="catalog-count"></span>
+          </div>
+        </div>
+
+        <!-- 1匹目ピックアップ横長枠 -->
+        <div id="discus-featured"></div>
+
+        <!-- 2px黒枠＋右上オレンジタグ＋右下>コーナー＋ずらしグリッド -->
+        <div class="craft-grid" id="discus-grid" aria-live="polite"></div>
+
+        <!-- ホバーで波打つオレンジ液面ボタン（アイコン付） -->
+        <div class="catalog-cta-center" data-reveal>
+          <a class="wave-btn" data-link="shopifyCollection" href="#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストアで全個体を見る</span>
+            <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+          </a>
+          <p class="catalog-cta-note">※表示価格は若魚サイズの参考目安です。最新の入荷状況やサイズはオンラインストアでご確認ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 純白 → 濃紺の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-white);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,34 C380,6 760,62 1140,24 C1290,10 1390,26 1440,32 L1440,70 L0,70 Z" fill="rgba(13, 37, 63, 0.25)"></path>
+        <path class="wave-layer--front" d="M0,22 C360,68 740,0 1120,42 C1280,58 1380,44 1440,34 L1440,70 L0,70 Z" fill="#0D253F"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         5. 体験型ゲームアプリ紹介（温かなクリーム枠＋別制作アプリ埋込スロット）
+         ==================================================================== -->
+    <section class="section section--navy" id="game">
+      <div class="water-ambient" aria-hidden="true">
+        <svg class="swim-fish swim-fish--right" style="top: 8%; width: 74px; --fish-dur: 35s; --fish-delay: -15s; --fish-op: 0.13;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="left: 1.5%; width: 70px; --sway-dur: 7.5s; --sway-delay: -1s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <span class="water-bubble" style="left: 6%; width: 10px; height: 10px; --b-dur: 10s; --b-delay: 0.5s;"></span>
+        <span class="water-bubble" style="left: 94%; width: 12px; height: 12px; --b-dur: 12s; --b-delay: 2s;"></span>
+      </div>
+
+      <div class="container">
+        <div class="craft-banner-box" data-reveal>
+          <div class="craft-banner-grid">
+            <div>
+              <p class="craft-banner-script">
+                <i data-lucide="gamepad-2" aria-hidden="true"></i>
+                <span>DISCUS LIFE — 無料飼育体験ゲーム</span>
+              </p>
+              <h2 class="craft-banner-title">
+                お迎え前の、<br>『はじめてのディスカス』。
+              </h2>
+              <p class="craft-banner-lead">
+                「いきなりディスカスを迎えるのは少し不安…」という方のために、オリジナルの3D飼育体験ゲームをつくりました。登録不要・無料で、ブラウザから今すぐ遊べます。
+              </p>
+
+              <div class="game-step-list">
+                <div class="game-step-item">
+                  <span class="game-step-num">1</span>
+                  <div>
+                    <strong>3D水槽で、毎日の世話と成長をリアルに体験</strong>
+                    <span>泳ぐディスカスを眺めながら、エサやりや日々の変化をスマホで気軽に味わえます。</span>
+                  </div>
+                </div>
+                <div class="game-step-item">
+                  <span class="game-step-num">2</span>
+                  <div>
+                    <strong>アプリ不要・自動保存でいつでも続きから</strong>
+                    <span>ブラウザを開くだけですぐにスタート。BGMや多言語にも対応しています。</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="game-actions">
+                <a class="wave-btn" data-link="gameApp" href="https://discus-life-chapter-one.roanchestnut2.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="gamepad-2" aria-hidden="true"></i>
+                  <span>『はじめてのディスカス』を遊ぶ（無料）</span>
+                  <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- スマホ画面モック（実アプリ画面プレビュー・タップで即起動／将来は gameEmbedUrl で iframe 切替可） -->
+            <div class="phone-stage" id="game-embed">
+              <div class="phone-frame" aria-label="『はじめてのディスカス』アプリ画面プレビュー">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen--embed" id="game-embed-slot">
+                  <a
+                    class="app-live-launcher"
+                    data-link="gameApp"
+                    href="https://discus-life-chapter-one.roanchestnut2.chatgpt.site/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="『はじめてのディスカス』を新しいタブで開いて遊ぶ"
+                  >
+                    <img
+                      class="app-live-launcher__img"
+                      src="./images/app-hajimete-discus.jpg"
+                      alt="ディスカス飼育体験ゲーム『はじめてのディスカス』の実際の起動画面"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span class="app-live-launcher__cta">
+                      <i data-lucide="play" aria-hidden="true"></i>
+                      <span>タップして今すぐ遊ぶ</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 濃紺 → 純白の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-navy);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,26 C360,64 760,4 1140,42 C1290,56 1390,38 1440,28 L1440,70 L0,70 Z" fill="rgba(255, 255, 255, 0.28)"></path>
+        <path class="wave-layer--front" d="M0,38 C340,6 760,64 1140,22 C1290,6 1390,22 1440,32 L1440,70 L0,70 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         6. YouTube水族館コーナー（クリック可能チャンネルアイコン主役）
+         ==================================================================== -->
+    <section class="section section--white" id="youtube">
+      <div class="container">
+        <header class="yona-head" data-reveal>
+          <div class="yona-head__top">
+            <h2 class="yona-head__title">YouTube水族館</h2>
+            <span class="yona-head__en">OFFICIAL CHANNEL</span>
+          </div>
+          <div class="yona-head__split">
+            <p class="yona-head__lead-strong">
+              ディスカス水槽の日常から、<br>水質検証・入門ガイドまで動画で公開。
+            </p>
+            <p class="yona-head__lead-body">
+              アイコンや動画カードをクリックすると、YouTube水族館の公式チャンネルや動画をご覧いただけます。
+            </p>
+          </div>
+        </header>
+
+        <!-- 正面から見た180cm上部アナカリス濾過＆中央流木ディスカス水槽バナー -->
+        <div class="yt-channel-banner" data-reveal>
+          <!-- 上部：LEDで明るく光るアナカリス上部濾過槽 -->
+          <div class="mini-tank__trough mini-tank__trough--lg" aria-hidden="true">
+            <svg viewBox="0 0 600 48" preserveAspectRatio="none">
+              <use href="#overhead-anacharis-trough"></use>
+            </svg>
+          </div>
+
+          <!-- 水槽内部：中央の流木＋アヌビアス＋底面ガラス反射＋泳ぐディスカス群＋気泡 -->
+          <div class="mini-tank__interior" aria-hidden="true">
+            <span class="mini-tank__light-rays"></span>
+            <svg class="mini-tank__driftwood mini-tank__driftwood--lg" viewBox="0 0 280 90">
+              <use href="#center-driftwood"></use>
+            </svg>
+            <span class="tank-fish-lane tank-fish-lane--right" style="top: 28%; --tf-dur: 20s; --tf-delay: -6s; --tf-op: 0.56;">
+              <svg class="tank-fish-svg" style="width: 42px;" viewBox="0 0 128 118" fill="#F19E3E"><use href="#discus-silhouette"></use></svg>
+            </span>
+            <span class="tank-fish-lane tank-fish-lane--left" style="top: 46%; --tf-dur: 24s; --tf-delay: -9s; --tf-op: 0.5;">
+              <svg class="tank-fish-svg" style="width: 36px;" viewBox="0 0 128 118" fill="#6CC7E8"><use href="#discus-silhouette"></use></svg>
+            </span>
+            <span class="tank-fish-lane tank-fish-lane--right" style="top: 58%; --tf-dur: 26s; --tf-delay: -16s; --tf-op: 0.48;">
+              <svg class="tank-fish-svg" style="width: 32px;" viewBox="0 0 128 118" fill="#E8683C"><use href="#discus-silhouette"></use></svg>
+            </span>
+            <span class="tank-fish-lane tank-fish-lane--left" style="top: 32%; --tf-dur: 29s; --tf-delay: -20s; --tf-op: 0.44;">
+              <svg class="tank-fish-svg" style="width: 30px;" viewBox="0 0 128 118" fill="#F4C944"><use href="#discus-silhouette"></use></svg>
+            </span>
+            <span class="tank-fish-lane tank-fish-lane--right" style="top: 40%; --tf-dur: 22s; --tf-delay: -11s; --tf-op: 0.42;">
+              <svg class="tank-fish-svg" style="width: 26px;" viewBox="0 0 128 118" fill="#9BD7EE"><use href="#discus-silhouette"></use></svg>
+            </span>
+            <span class="mini-tank__glass-floor"></span>
+            <span class="water-bubble" style="left: 18%; width: 7px; height: 7px; --b-dur: 7.5s; --b-delay: 0s;"></span>
+            <span class="water-bubble" style="left: 52%; width: 8px; height: 8px; --b-dur: 9s; --b-delay: 1.5s;"></span>
+            <span class="water-bubble" style="left: 86%; width: 6px; height: 6px; --b-dur: 6.8s; --b-delay: 0.8s;"></span>
+          </div>
+
+          <div class="yt-channel-banner__body">
+            <a
+              class="yt-channel-profile yt-avatar-link"
+              data-link="youtubeChannel"
+              href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="yt-avatar-img"
+                src="./images/youtube-channel-icon.png"
+                alt="YouTube水族館 チャンネルアイコン"
+              >
+              <div>
+                <div class="hero-channel-card__top">
+                  <span class="yt-red-pill">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="5,3 13,8 5,13"></polygon></svg>
+                    <span>YouTube</span>
+                  </span>
+                  <span class="yt-channel-profile__handle">@youtube水族館</span>
+                </div>
+                <h3 class="yt-channel-profile__name">YouTube水族館</h3>
+                <p class="yt-channel-profile__desc">登録者5万人超 ・ 公式チャンネルを開く →</p>
+              </div>
+            </a>
+
+            <a class="wave-btn yt-banner-cta" data-link="youtubeSubscribe" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect>
+                <polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"></polygon>
+              </svg>
+              <span>チャンネル登録する</span>
+              <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 非対称1＋2動画カード（JSで描画） -->
+        <div class="yt-grid" id="youtube-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. コミュニティ・読み物（淡い水色の角丸セクション・ディスカス＆水草背景）
+         ==================================================================== -->
+    <section class="section water-rounded-band" id="community">
+      <div class="water-ambient" aria-hidden="true">
+        <svg class="swim-fish swim-fish--right" style="top: 10%; width: 82px; --fish-dur: 36s; --fish-delay: -10s; --fish-op: 0.14;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="left: 2%; width: 66px; --sway-dur: 8s; --sway-delay: -2s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+      </div>
+
+      <div class="container">
+        <header class="yona-head" data-reveal>
+          <div class="yona-head__top">
+            <h2 class="yona-head__title">読み物・みんなの広場</h2>
+            <span class="yona-head__en">COLUMN &amp; COMMUNITY</span>
+          </div>
+          <div class="yona-head__split">
+            <p class="yona-head__lead-strong">
+              お迎えしたあともずっと楽しい、<br>飼育コラムと愛好家コミュニティ。
+            </p>
+            <p class="yona-head__lead-body">
+              日々の飼育に役立つ読み物と、自慢のディスカスを写真でシェアし合える交流広場を順次オープン予定です。
+            </p>
+          </div>
+        </header>
+
+        <div class="community-layout">
+          <div data-reveal>
+            <div class="sub-bar">
+              <h3 class="sub-bar__title">飼育ジャーナル（よみもの）</h3>
+              <span class="sub-bar__badge">COMING SOON</span>
+            </div>
+            <div class="journal-stack" id="journal-list"></div>
+          </div>
+
+          <div data-reveal style="--reveal-delay: 0.1s;">
+            <div class="sub-bar">
+              <h3 class="sub-bar__title">みんなのディスカス広場</h3>
+              <span class="sub-bar__badge">SNS SHARE</span>
+            </div>
+            <div class="polaroid-stack" id="community-gallery"></div>
+            <p class="cloud-note">
+              <i data-lucide="camera" aria-hidden="true"></i>
+              <span>お迎えしたディスカスの写真や成長記録を、飼育者同士で気軽にシェアできる広場を準備しています。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 水色 → 濃紺の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-water);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,34 C380,6 760,64 1140,24 C1290,10 1390,26 1440,34 L1440,70 L0,70 Z" fill="rgba(13, 37, 63, 0.25)"></path>
+        <path class="wave-layer--front" d="M0,26 C360,72 780,-4 1140,40 C1290,56 1380,40 1440,30 L1440,70 L0,70 Z" fill="#0D253F"></path>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         8. 法人・業者様向け（BtoB：濃紺＋オレンジ枠＋正方向ディスカス＆水草）
+         ==================================================================== -->
+    <section class="section section--navy" id="b2b">
+      <div class="water-ambient" aria-hidden="true">
+        <svg class="swim-fish swim-fish--left" style="top: 18%; width: 88px; --fish-dur: 36s; --fish-delay: -12s; --fish-op: 0.13;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="right: 3%; width: 72px; --sway-dur: 7.8s; --sway-delay: 0s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="b2b-grid" data-reveal>
+          <div>
+            <div class="yona-head__top">
+              <h2 class="yona-head__title">法人・業者様へ</h2>
+              <span class="yona-head__en">FOR BUSINESS</span>
+            </div>
+            <p class="yona-head__lead-body" style="margin-top: 16px;">
+              アクアショップ様への卸売販売や、クリニック・商業施設・オフィス空間へのディスカス水槽導入相談を承っています。管理しやすい水槽設計もご相談ください。
+            </p>
+            <div style="margin-top: 26px;">
+              <a class="btn btn--gold-outline" data-link="b2bForm" href="#b2b" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="mail" aria-hidden="true"></i>
+                <span>法人・導入のご相談フォームへ</span>
+                <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="b2b-cards">
+            <div class="b2b-card">
+              <h3 class="b2b-card__title">01 / アクアショップ向け卸売</h3>
+              <p class="b2b-card__desc">人気の定番品種を中心に、状態の整った個体をロット相談にて供給します。安定した濾過環境で丁寧に育成しているため、店頭でも発色と調子を保ちやすいのが強みです。</p>
+            </div>
+            <div class="b2b-card">
+              <h3 class="b2b-card__title">02 / 施設・オフィス水槽導入</h3>
+              <p class="b2b-card__desc">待合室やエントランスに映えるディスカス水槽の設計・立ち上げをご提案します。日々の維持管理まで見据えてサポートいたします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       9. フッター（白縁のYouTube水族館オレンジ波線フッター）
+       ====================================================================== -->
+  <div class="footer-wave-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+      <path class="wave-layer--back" d="M0,38 C320,4 680,74 1060,28 C1240,6 1360,24 1440,36 L1440,84 L0,84 Z" fill="#FFFFFF"></path>
+      <path class="wave-layer--front" d="M0,46 C320,12 680,82 1060,36 C1240,14 1360,32 1440,44 L1440,84 L0,84 Z" fill="#EE9A3A"></path>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-line">
+        <span>Plant Safe Discus</span>
+        <span>by YouTube水族館</span>
+      </div>
+
+      <div class="footer-grid">
+        <!-- 左：丸型ネイビーシール（YouTube水族館アイコンクリックで公式チャンネルへ） -->
+        <div>
+          <a
+            class="footer-seal yt-avatar-link"
+            data-link="youtubeChannel"
+            href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube水族館 公式チャンネルを開く"
+          >
+            <img
+              class="yt-avatar-img"
+              src="./images/youtube-channel-icon.png"
+              alt="YouTube水族館 チャンネルアイコン"
+            >
+            <span class="footer-seal__text">Plant Safe Discus<br>&times; YouTube水族館</span>
+          </a>
+        </div>
+
+        <!-- 中央：ナビゲーション -->
+        <div class="footer-cols">
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="#top">HOME</a></li>
+            <li><a class="footer-col__link" href="#philosophy">わたしたちの想い</a></li>
+            <li><a class="footer-col__link" href="#story">選ばれる3つの理由</a></li>
+            <li><a class="footer-col__link" href="#discus">ディスカス図鑑</a></li>
+          </ul>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="#game">飼育体験アプリ</a></li>
+            <li><a class="footer-col__link" href="#youtube">YouTube水族館</a></li>
+            <li><a class="footer-col__link" href="#community">読み物・みんなの広場</a></li>
+            <li><a class="footer-col__link" href="#b2b">法人・業者様へ</a></li>
+          </ul>
+        </div>
+
+        <!-- 右：SNS & オンラインストア（アイコン付） -->
+        <div>
+          <p class="footer-sns-label">SNS / 公式チャンネル</p>
+          <div class="footer-sns">
+            <a class="sns-link" data-link="social.youtube" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0" target="_blank" rel="noopener noreferrer" aria-label="YouTube水族館">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5"></rect>
+                <polygon points="10,9.5 15.5,12 10,14.5" fill="currentColor" stroke="none"></polygon>
+              </svg>
+            </a>
+            <a class="sns-link" data-link="social.instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a class="sns-link" data-link="social.x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <i data-lucide="share-2" aria-hidden="true"></i>
+            </a>
+            <a class="sns-link" data-link="social.line" href="https://line.me/" target="_blank" rel="noopener noreferrer" aria-label="公式LINE">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+            </a>
+          </div>
+          <a class="btn btn--navy" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="shopping-bag" aria-hidden="true"></i>
+            <span>オンラインストアを見る</span>
+            <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-legal-list">
+        <a data-link="contactForm" href="#b2b" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+        <button type="button" data-legal="tokushoho">特定商取引法に基づく表記</button>
+        <button type="button" data-legal="privacy">プライバシーポリシー</button>
+      </div>
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> Plant Safe Discus / YouTube水族館</p>
+    </div>
+  </footer>
+
+  <!-- モーダル -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" id="modal-panel">
+      <button class="modal-close" id="modal-close" type="button" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:18px;height:18px;">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 自分のスクリプトを先に読み込み（外部CDNに依存せずメニュー等を即座に有効化） -->
+  <script defer src="./js/config.js?v=12"></script>
+  <script defer src="./js/components.js?v=12"></script>
+  <script defer src="./js/main.js?v=12"></script>
+  <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
+</body>
+</html>

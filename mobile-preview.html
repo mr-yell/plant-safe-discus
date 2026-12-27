@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スマホ表示プレビュー | Plant Safe Discus 提案LP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-deep: #071726;
+      --bg-navy: #0D253F;
+      --accent: #F19E3E;
+      --accent-soft: #F9B86B;
+      --line: rgba(255, 255, 255, 0.16);
+      --text: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.74);
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      background:
+        radial-gradient(ellipse 60% 50% at 25% 20%, rgba(28, 92, 128, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 80% 75%, rgba(30, 90, 62, 0.28), transparent 70%),
+        linear-gradient(160deg, #071726 0%, #0D253F 58%, #091E2C 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 20px;
+    }
+
+    /* プレゼン操作サイドパネル */
+    .presenter-panel {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(13, 37, 63, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 20px 48px rgba(3, 10, 18, 0.45);
+    }
+
+    .presenter-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .presenter-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .presenter-brand__eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .presenter-brand__title {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .control-group__label {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ctrl-pill {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent);
+    }
+
+    .ctrl-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0F2332;
+    }
+
+    .presenter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #0F2332;
+      background: var(--accent);
+      transition: background-color 0.2s ease;
+    }
+
+    .action-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .action-link--sub {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .action-link--sub:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .presenter-note {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* スマホ実機モック枠（ノートPC画面でも切れない自動フィット高さ） */
+    .device-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-shell {
+      position: relative;
+      background: #060D15;
+      border-radius: 44px;
+      padding: 28px 12px 14px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 30px 70px rgba(2, 8, 16, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .device-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .device-screen {
+      width: var(--phone-w, 390px);
+      height: min(740px, calc(100svh - 114px));
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0D253F;
+      position: relative;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .device-screen iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0D253F;
+    }
+
+    .device-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (min-width: 960px) {
+      .stage {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+        padding: 20px 36px;
+      }
+
+      .presenter-panel {
+        width: 320px;
+      }
+    }
+
+    /* スマホ実機で直接このURLを開いた場合はフルスクリーン表示へ自然に切替 */
+    @media (max-width: 520px) {
+      .stage {
+        padding: 0;
+        gap: 0;
+      }
+
+      .presenter-panel,
+      .device-island,
+      .device-caption {
+        display: none;
+      }
+
+      .device-shell {
+        width: 100vw;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .device-screen {
+        width: 100vw;
+        height: 100svh;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- 左：提案・デモ操作パネル -->
+    <aside class="presenter-panel" aria-label="スマホ表示コントロール">
+      <div class="presenter-brand">
+        <img src="./images/youtube-channel-icon.png" alt="YouTube水族館">
+        <div>
+          <p class="presenter-brand__eyebrow">MOBILE PROPOSAL VIEW</p>
+          <h1 class="presenter-brand__title">Plant Safe Discus</h1>
+        </div>
+      </div>
+
+      <div>
+        <p class="control-group__label">画面サイズ切替</p>
+        <div class="pill-row" role="group" aria-label="端末幅切替">
+          <button class="ctrl-pill" type="button" data-width="375">375px（標準）</button>
+          <button class="ctrl-pill is-active" type="button" data-width="390">390px（iPhone）</button>
+          <button class="ctrl-pill" type="button" data-width="430">430px（Plus/Max）</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="control-group__label">セクションへ移動</p>
+        <div class="pill-row">
+          <button class="ctrl-pill" type="button" data-jump="#top">トップ</button>
+          <button class="ctrl-pill" type="button" data-jump="#philosophy">想い</button>
+          <button class="ctrl-pill" type="button" data-jump="#story">3つの理由</button>
+          <button class="ctrl-pill" type="button" data-jump="#discus">ディスカス図鑑</button>
+          <button class="ctrl-pill" type="button" data-jump="#game">ゲームアプリ</button>
+          <button class="ctrl-pill" type="button" data-jump="#youtube">YouTube水族館</button>
+          <button class="ctrl-pill" type="button" data-jump="#community">読み物・広場</button>
+          <button class="ctrl-pill" type="button" data-jump="#b2b">法人様へ</button>
+        </div>
+      </div>
+
+      <p class="presenter-note">
+        右のスマホ画面は本番の <code>index.html</code> をそのまま表示しています。スクロール時の気泡演出・メニュー開閉・品種フィルター・詳細モーダル・実アプリ起動まで実機通りに操作できます。
+      </p>
+
+      <div class="presenter-actions">
+        <a class="action-link" href="./index.html">PC通常表示で開く →</a>
+        <a class="action-link action-link--sub" href="https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0" target="_blank" rel="noopener noreferrer">YouTube水族館を開く</a>
+      </div>
+    </aside>
+
+    <!-- 右：スマホ実機フレーム -->
+    <main class="device-column">
+      <div class="device-shell">
+        <div class="device-island" aria-hidden="true"></div>
+        <div class="device-screen" id="device-screen">
+          <iframe
+            id="mobile-frame"
+            src="./index.html"
+            title="Plant Safe Discus スマホ表示プレビュー"
+          ></iframe>
+        </div>
+      </div>
+      <span class="device-caption" id="device-caption">Mobile Viewport — 390px</span>
+    </main>
+  </div>
+
+  <script>
+    const screenEl = document.getElementById("device-screen");
+    const captionEl = document.getElementById("device-caption");
+    const frameEl = document.getElementById("mobile-frame");
+
+    // スマホ画面幅の切替
+    document.querySelectorAll("[data-width]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const w = btn.getAttribute("data-width");
+        screenEl.style.setProperty("--phone-w", `${w}px`);
+        captionEl.textContent = `Mobile Viewport — ${w}px`;
+        document.querySelectorAll("[data-width]").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+      });
+    });
+
+    // スマホ内ページのセクションへスムーズジャンプ
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hash = btn.getAttribute("data-jump");
+        try {
+          const target = frameEl.contentWindow.document.querySelector(hash);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        } catch (err) {
+          frameEl.src = `./index.html${hash}`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

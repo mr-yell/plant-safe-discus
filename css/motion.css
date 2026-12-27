@@ -1,0 +1,519 @@
+/* ==========================================================================
+ * Plant Safe Discus — Lightweight Water, Bubble & Discus Motion
+ * --------------------------------------------------------------------------
+ * GPU 処理される transform / opacity のみで実装。
+ * ========================================================================== */
+
+/* 1. スクロール連動フェードイン（水中でふわりと浮き上がる感覚） */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* 2. Hero背景のゆるやかな水中ズーム（18秒かけて 1.0 → 1.05） */
+@keyframes heroBreath {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-bg-img {
+  animation: heroBreath 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3. 水面の光のゆらぎ（コースティクス風のやわらかな光の漂い） */
+@keyframes waterCaustics {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.24;
+  }
+}
+
+.water-caustics {
+  animation: waterCaustics 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 4. 2層波線ディバイダーのゆったりとしたたゆたい（スクロール水流にも微連動） */
+@keyframes waveDriftFront {
+  0% {
+    transform: translate3d(calc(var(--scroll-wave, 0px) * 0.6), 0, 0) scaleX(1.04);
+  }
+  50% {
+    transform: translate3d(calc(-1.8% + var(--scroll-wave, 0px) * 0.6), 2px, 0) scaleX(1.06);
+  }
+  100% {
+    transform: translate3d(calc(var(--scroll-wave, 0px) * 0.6), 0, 0) scaleX(1.04);
+  }
+}
+
+@keyframes waveDriftBack {
+  0% {
+    transform: translate3d(calc(-1.5% - var(--scroll-wave, 0px) * 0.5), 0, 0) scaleX(1.05);
+  }
+  50% {
+    transform: translate3d(calc(1.6% - var(--scroll-wave, 0px) * 0.5), -2px, 0) scaleX(1.04);
+  }
+  100% {
+    transform: translate3d(calc(-1.5% - var(--scroll-wave, 0px) * 0.5), 0, 0) scaleX(1.05);
+  }
+}
+
+.wave-layer--front {
+  animation: waveDriftFront 8.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.wave-layer--back {
+  animation: waveDriftBack 12.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 5. オレンジ液面ボタンの波打ちアニメーション（ホバーで液面が勢いよく波打つ） */
+@keyframes btnWaveFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes btnWaveBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.wave-btn__liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 112%;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-calm);
+  transform: translate3d(0, 14%, 0);
+}
+
+.wave-btn__svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+.wave-btn__svg--back {
+  opacity: 0.48;
+  animation: btnWaveFlow 5.5s linear infinite reverse;
+}
+
+.wave-btn__svg--front {
+  animation: btnWaveFlow 3.8s linear infinite;
+}
+
+.wave-btn:hover .wave-btn__liquid {
+  transform: translate3d(0, 0%, 0);
+}
+
+.wave-btn:hover .wave-btn__svg--front {
+  animation-duration: 1.45s;
+}
+
+.wave-btn:hover .wave-btn__svg--back {
+  animation-duration: 2.1s;
+}
+
+/* 6. 水中からふわりと昇る常時気泡 */
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  55% {
+    transform: translate3d(10px, -120px, 0) scale(1);
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(-8px, -230px, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+.water-bubble {
+  animation: bubbleRise var(--b-dur, 10s) ease-in-out infinite;
+  animation-delay: var(--b-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* 7. スクロール連動ブクブク気泡（上下スクロール時に画面端からふわりと湧き上がる） */
+@keyframes scrollBubbleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(var(--sb-drift, 12px), calc(var(--sb-rise, -110px) * 0.55), 0) scale(1);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(calc(var(--sb-drift, 12px) * -0.7), var(--sb-rise, -150px), 0) scale(1.12);
+    opacity: 0;
+  }
+}
+
+.scroll-bubble {
+  position: fixed;
+  z-index: 60;
+  border-radius: 50%;
+  border: 1.5px solid rgba(180, 232, 255, 0.72);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(126, 212, 240, 0.12));
+  box-shadow: 0 0 6px rgba(130, 215, 255, 0.28);
+  pointer-events: none;
+  animation: scrollBubbleFloat var(--sb-dur, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* 8. 背景ディスカスシルエット（必ず頭から前に進む正しい向き！）
+ * ※ディスカスSVG本体は「右向き（口が右・尾が左）」で描画しているため：
+ *   - 右へ泳ぐ (.swim-fish--right): 反転なし（頭が右 → 右へ進む）
+ *   - 左へ泳ぐ (.swim-fish--left): scaleX(-1)（頭が左 → 左へ進む）
+ */
+@keyframes fishGlideRight {
+  0% {
+    transform: translate3d(-16vw, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--fish-op, 0.16);
+  }
+  30% {
+    transform: translate3d(26vw, -12px, 0) rotate(-1.5deg);
+  }
+  65% {
+    transform: translate3d(70vw, 10px, 0) rotate(1.5deg);
+  }
+  92% {
+    opacity: var(--fish-op, 0.16);
+  }
+  100% {
+    transform: translate3d(114vw, -6px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fishGlideLeft {
+  0% {
+    transform: translate3d(114vw, 0, 0) scaleX(-1) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--fish-op, 0.14);
+  }
+  40% {
+    transform: translate3d(62vw, 12px, 0) scaleX(-1) rotate(-1.5deg);
+  }
+  75% {
+    transform: translate3d(20vw, -10px, 0) scaleX(-1) rotate(1.5deg);
+  }
+  92% {
+    opacity: var(--fish-op, 0.14);
+  }
+  100% {
+    transform: translate3d(-18vw, 4px, 0) scaleX(-1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.swim-fish--right {
+  animation: fishGlideRight var(--fish-dur, 32s) linear infinite;
+  animation-delay: var(--fish-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.swim-fish--left {
+  animation: fishGlideLeft var(--fish-dur, 38s) linear infinite;
+  animation-delay: var(--fish-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* 8B. ミニ180cm水槽カード内を泳ぐディスカス（100% GPU transform のみ・カード幅に自動追従） */
+@keyframes tankLaneRight {
+  0% {
+    transform: translate3d(-14%, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--tf-op, 0.45);
+  }
+  35% {
+    transform: translate3d(28%, -6px, 0);
+  }
+  70% {
+    transform: translate3d(70%, 5px, 0);
+  }
+  90% {
+    opacity: var(--tf-op, 0.45);
+  }
+  100% {
+    transform: translate3d(106%, -2px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes tankLaneLeft {
+  0% {
+    transform: translate3d(106%, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--tf-op, 0.42);
+  }
+  40% {
+    transform: translate3d(62%, 6px, 0);
+  }
+  75% {
+    transform: translate3d(20%, -5px, 0);
+  }
+  90% {
+    opacity: var(--tf-op, 0.42);
+  }
+  100% {
+    transform: translate3d(-14%, 2px, 0);
+    opacity: 0;
+  }
+}
+
+.tank-fish-lane {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.tank-fish-lane--right {
+  animation: tankLaneRight var(--tf-dur, 18s) linear infinite;
+  animation-delay: var(--tf-delay, 0s);
+}
+
+.tank-fish-lane--left {
+  animation: tankLaneLeft var(--tf-dur, 21s) linear infinite;
+  animation-delay: var(--tf-delay, 0s);
+}
+
+.tank-fish-svg {
+  display: block;
+  filter: drop-shadow(0 2px 5px rgba(4, 14, 24, 0.55));
+}
+
+.tank-fish-lane--left .tank-fish-svg {
+  transform: scaleX(-1);
+}
+
+/* 9. 背景アナカリス（水草）シルエットのゆらぎ（常時＋スクロール水流でしなる） */
+@keyframes plantSway {
+  0%, 100% {
+    transform: rotate(calc(-3.5deg + var(--scroll-tilt, 0deg)));
+  }
+  50% {
+    transform: rotate(calc(4deg + var(--scroll-tilt, 0deg)));
+  }
+}
+
+.anacharis-sway {
+  transform-origin: bottom center;
+  animation: plantSway var(--sway-dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
+}
+
+/* 10. すみだ水族館風の水平ディスカス写真リボン */
+@keyframes ribbonScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ribbon-track {
+  animation: ribbonScroll 44s linear infinite;
+  will-change: transform;
+}
+
+.ribbon-viewport:hover .ribbon-track {
+  animation-play-state: paused;
+}
+
+/* 11. ボタンの水波紋マイクロインタラクション＆カード浮遊感 */
+@keyframes waterRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.ripple-dot {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(circle, rgba(167, 226, 255, 0.35), transparent 70%);
+  pointer-events: none;
+  animation: waterRipple 0.65s ease-out forwards;
+}
+
+.craft-card__media img,
+.ribbon-tile img,
+.yt-thumb img,
+.polaroid-photo img {
+  transition: transform 0.6s var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .craft-card:hover .craft-card__media img,
+  .featured-craft:hover .craft-card__media img,
+  .ribbon-tile:hover img,
+  .yt-card:hover .yt-thumb img,
+  .polaroid-card:hover .polaroid-photo img {
+    transform: scale(1.03);
+  }
+
+  .craft-card:hover,
+  .featured-craft:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .btn .btn-arrow,
+  .wave-btn .btn-arrow {
+    transition: transform 0.3s var(--ease-calm);
+  }
+
+  .btn:hover .btn-arrow,
+  .wave-btn:hover .btn-arrow {
+    transform: translate3d(5px, 0, 0);
+  }
+
+  .yt-avatar-link:hover .yt-avatar-img {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+/* 12. モーダル */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease-out;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  transform: translate3d(0, 14px, 0);
+  opacity: 0;
+  transition:
+    transform 0.32s var(--ease-calm),
+    opacity 0.28s ease-out;
+}
+
+.modal-backdrop.is-open .modal-panel {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* 13. OSの「視差効果を減らす」設定に完全対応 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-bg-img,
+  .water-caustics,
+  .wave-layer--front,
+  .wave-layer--back,
+  .wave-btn__svg--front,
+  .wave-btn__svg--back,
+  .water-bubble,
+  .swim-fish--right,
+  .swim-fish--left,
+  .tank-fish-lane--right,
+  .tank-fish-lane--left,
+  .anacharis-sway,
+  .ribbon-track {
+    animation: none;
+  }
+
+  .water-bubble,
+  .swim-fish--right,
+  .swim-fish--left {
+    opacity: 0.08;
+  }
+
+  .craft-card__media img,
+  .ribbon-tile img,
+  .yt-thumb img,
+  .polaroid-photo img,
+  .btn .btn-arrow,
+  .wave-btn .btn-arrow,
+  .modal-backdrop,
+  .modal-panel {
+    transition: none;
+  }
+}
