@@ -74,13 +74,16 @@ window.PSD_COMPONENTS = (() => {
   /**
    * カードHTML生成（TOPピックアップ・図鑑ページ共通：1タップ即購入＋詳細導線）
    */
-  function buildDiscusCardHtml(item, idx, shopifyBaseUrl) {
+  function buildDiscusCardHtml(item, idx, shopifyBaseUrl, badgeMode = "default") {
     const delay = (idx * 0.05).toFixed(2);
     const productUrl = buildProductUrl(item, shopifyBaseUrl);
-    // 右上オレンジバッジは「初心者おすすめ」個体のみ表示
-    const beginnerBadgeHtml = item.beginner
-      ? '<span class="craft-card__pill">初心者おすすめ</span>'
-      : "";
+    let badgeHtml = "";
+    if (badgeMode === "owner") {
+      badgeHtml = '<span class="craft-card__pill craft-card__pill--owner">オーナー推し</span>';
+    } else if (item.beginner) {
+      // 通常・図鑑では「初心者おすすめ」個体のみ右上バッジ表示
+      badgeHtml = '<span class="craft-card__pill">初心者おすすめ</span>';
+    }
 
     return `
       <article
@@ -89,7 +92,7 @@ window.PSD_COMPONENTS = (() => {
         data-reveal
         style="--reveal-delay: ${delay}s;"
       >
-        ${beginnerBadgeHtml}
+        ${badgeHtml}
         <div class="craft-card__media" data-open-detail="${escapeHtml(item.id)}">
           <img
             src="${safeImageUrl(item.image)}"
@@ -133,24 +136,38 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 1A. TOPページ用：人気・初心者おすすめディスカス（代表的な3〜4品種ピックアップ）
+   * 1A. TOPページ用：「初心者おすすめ」2品種 ＋「オーナー推し」2品種
    */
   function renderHomePickup(items, options) {
     const { onSelect, observeElements, shopifyBaseUrl } = options;
-    const gridEl = document.getElementById("home-pickup-grid");
-    if (!gridEl) return;
+    const beginnerEl = document.getElementById("home-beginner-grid");
+    const ownerEl = document.getElementById("home-owner-grid");
+    if (!beginnerEl && !ownerEl) return;
 
-    const pickups = items.filter((d) => d.pickupHome);
-    const displayList = pickups.length ? pickups : items.slice(0, 4);
+    const beginnerList = items.filter((d) => d.homeGroup === "beginner").slice(0, 2);
+    const ownerList = items.filter((d) => d.homeGroup === "owner").slice(0, 2);
 
-    gridEl.innerHTML = displayList
-      .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl))
-      .join("");
-    bindDiscusCardEvents(gridEl, displayList, onSelect);
-    refreshIcons();
-    if (typeof observeElements === "function") {
-      observeElements(gridEl.querySelectorAll("[data-reveal]"));
+    if (beginnerEl) {
+      beginnerEl.innerHTML = beginnerList
+        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "beginner"))
+        .join("");
+      bindDiscusCardEvents(beginnerEl, beginnerList, onSelect);
+      if (typeof observeElements === "function") {
+        observeElements(beginnerEl.querySelectorAll("[data-reveal]"));
+      }
     }
+
+    if (ownerEl) {
+      ownerEl.innerHTML = ownerList
+        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "owner"))
+        .join("");
+      bindDiscusCardEvents(ownerEl, ownerList, onSelect);
+      if (typeof observeElements === "function") {
+        observeElements(ownerEl.querySelectorAll("[data-reveal]"));
+      }
+    }
+
+    refreshIcons();
   }
 
   /**

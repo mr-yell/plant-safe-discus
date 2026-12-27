@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/reset.css?v=23">
-  <link rel="stylesheet" href="./css/style.css?v=23">
-  <link rel="stylesheet" href="./css/motion.css?v=23">
+  <link rel="stylesheet" href="./css/reset.css?v=24">
+  <link rel="stylesheet" href="./css/style.css?v=24">
+  <link rel="stylesheet" href="./css/motion.css?v=24">
 </head>
 <body data-page="home">
   <!-- 共通SVG定義（実ディスカス写真準拠の背ビレ・尻ビレ・扇型尾ビレ・長い腹ビレシルエット） -->
@@ -456,27 +456,56 @@
     </div>
 
     <!-- ====================================================================
-         3. 人気・初心者おすすめのディスカス（代表4品種ピックアップ＋全品種への大CTA）
+         3. おすすめのディスカス（「初心者おすすめ」2品種 ＋「オーナー推し」2品種）
          ==================================================================== -->
     <section class="section section--white" id="pickup">
       <div class="container">
         <header class="yona-head" data-reveal>
           <div class="yona-head__top">
-            <h2 class="yona-head__title">人気・初心者おすすめのディスカス</h2>
+            <h2 class="yona-head__title">おすすめのディスカス</h2>
             <span class="yona-head__en">PICK UP LINE UP</span>
           </div>
           <div class="yona-head__split">
             <p class="yona-head__lead-strong">
-              最初の一匹に選ばれている、<br>定番の人気品種をピックアップ。
+              「初心者おすすめ」と「オーナー推し」、<br>注目の人気品種を厳選してご紹介。
             </p>
             <p class="yona-head__lead-body">
-              カードをタップすると、特徴・サイズ目安・推奨水温を確認でき、そのままオンラインストアで購入できます。
+              各カードの「購入する」からそのままオンラインストアへ進めます。「詳細」を押すとサイズ目安や推奨水温もご確認いただけます。
             </p>
           </div>
         </header>
 
-        <!-- 代表的な4品種ピックアップ（js/config.js から自動描画） -->
-        <div class="pickup-grid" id="home-pickup-grid"></div>
+        <div class="pickup-groups">
+          <!-- グループ1：初心者おすすめ（2品種） -->
+          <div class="pickup-group pickup-group--beginner" data-reveal>
+            <div class="pickup-group__head">
+              <div class="pickup-group__title-row">
+                <span class="pickup-group__badge pickup-group__badge--beginner">
+                  <i data-lucide="sparkles" aria-hidden="true"></i>
+                  <span>初心者おすすめ</span>
+                </span>
+                <h3 class="pickup-group__title">最初の一匹に選びやすい定番品種</h3>
+              </div>
+              <p class="pickup-group__sub">丈夫で環境になじみやすく、初めてのお迎えでも安心の2品種</p>
+            </div>
+            <div class="pickup-pair-grid" id="home-beginner-grid"></div>
+          </div>
+
+          <!-- グループ2：オーナー推し（2品種） -->
+          <div class="pickup-group pickup-group--owner" data-reveal>
+            <div class="pickup-group__head">
+              <div class="pickup-group__title-row">
+                <span class="pickup-group__badge pickup-group__badge--owner">
+                  <i data-lucide="award" aria-hidden="true"></i>
+                  <span>オーナー推し</span>
+                </span>
+                <h3 class="pickup-group__title">YouTube水族館イチ押しのこだわり品種</h3>
+              </div>
+              <p class="pickup-group__sub">柄の美しさや存在感が際立つ、水槽の主役におすすめの2品種</p>
+            </div>
+            <div class="pickup-pair-grid" id="home-owner-grid"></div>
+          </div>
+        </div>
 
         <!-- メインCTA：オンラインストア誘導 ＋ 右脇に図鑑ページボタン -->
         <div class="pickup-cta-box" data-reveal>
@@ -863,9 +892,9 @@
     </div>
   </div>
 
-  <script defer src="./js/config.js?v=23"></script>
-  <script defer src="./js/components.js?v=23"></script>
-  <script defer src="./js/main.js?v=23"></script>
+  <script defer src="./js/config.js?v=24"></script>
+  <script defer src="./js/components.js?v=24"></script>
+  <script defer src="./js/main.js?v=24"></script>
   <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
 </body>
 </html>

@@ -1391,7 +1391,7 @@ p {
   box-shadow: var(--shadow-card);
 }
 
-/* 写真右上に重なるイエローピルタグ */
+/* 写真右上に重なるピルタグ（初心者おすすめ＝オレンジ / オーナー推し＝濃紺×ゴールド） */
 .craft-card__pill {
   position: absolute;
   top: -11px;
@@ -1405,6 +1405,12 @@ p {
   font-weight: 700;
   letter-spacing: 0.03em;
   border: 1.5px solid var(--ink-primary);
+}
+
+.craft-card__pill--owner {
+  background-color: var(--bg-navy);
+  color: var(--brand-gold);
+  border-color: var(--brand-gold);
 }
 
 .craft-card__media {
@@ -2901,8 +2907,87 @@ p {
   border: 1.5px solid rgba(255, 255, 255, 0.22);
 }
 
-/* TOP：人気・初心者おすすめディスカス 4品種ピックアップ */
-.pickup-grid {
+/* TOP：「初心者おすすめ」2品種 ＋「オーナー推し」2品種 グループレイアウト */
+.pickup-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.pickup-group {
+  padding: 24px 18px 26px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(15, 35, 50, 0.14);
+}
+
+.pickup-group--beginner {
+  background-color: #FFFBF4;
+}
+
+.pickup-group--owner {
+  background-color: #F4F9FC;
+}
+
+.pickup-group__head {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(15, 35, 50, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pickup-group__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.pickup-group__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.pickup-group__badge svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pickup-group__badge--beginner {
+  background-color: var(--brand-gold);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--ink-primary);
+}
+
+.pickup-group__badge--owner {
+  background-color: var(--bg-navy);
+  color: var(--brand-gold);
+  border: 1.5px solid var(--bg-navy);
+}
+
+.pickup-group__title {
+  font-size: clamp(1.08rem, 3vw, 1.28rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.pickup-group__sub {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.pickup-pair-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
@@ -3390,9 +3475,13 @@ p {
     gap: 20px;
   }
 
-  .pickup-grid {
+  .pickup-group {
+    padding: 28px 28px 32px;
+  }
+
+  .pickup-pair-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 26px 22px;
+    gap: 28px;
   }
 
   .pickup-cta-box {

@@ -39,7 +39,7 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 | `links.b2bForm` | 法人・業者様向け（生体卸売）ご相談フォームURL |
 | `links.youtubeChannel` / `youtubeSubscribe` | YouTube水族館 公式チャンネルURL |
 | `links.social.*` | 公式SNS（YouTube / Instagram / X / LINE）のURL |
-| `discusList` | ディスカス品種データ（`pickupHome: true` でTOPのピックアップ対象を指定、品種件数は自動表示、`shopifyPath` で個別商品パスを指定） |
+| `discusList` | ディスカス品種データ（`homeGroup: "beginner"` / `"owner"` でTOPページの「初心者おすすめ」「オーナー推し」各2品種を指定、品種件数は自動表示、`shopifyPath` で個別商品パスを指定） |
 | `youtubeVideos` | YouTube紹介動画（`pickupHome: true` の先頭2本をTOPページに2列表示） |
 | `faqList` | TOPページの「購入前の安心ガイド（FAQ）」アコーディオン項目 |
 
