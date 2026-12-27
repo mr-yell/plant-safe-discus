@@ -65,11 +65,18 @@ window.PSD_COMPONENTS = (() => {
     });
   }
 
+  function buildProductUrl(item, shopifyBaseUrl) {
+    const fallback = shopifyBaseUrl || "https://plantsafediscus.myshopify.com/";
+    const base = fallback.replace(/\/+$/, "");
+    return item.shopifyPath ? `${base}/${item.shopifyPath}` : fallback;
+  }
+
   /**
-   * カードHTML生成（TOPピックアップ・図鑑ページ共通）
+   * カードHTML生成（TOPピックアップ・図鑑ページ共通：1タップ即購入＋詳細導線）
    */
-  function buildDiscusCardHtml(item, idx) {
+  function buildDiscusCardHtml(item, idx, shopifyBaseUrl) {
     const delay = (idx * 0.05).toFixed(2);
+    const productUrl = buildProductUrl(item, shopifyBaseUrl);
     // 右上オレンジバッジは「初心者おすすめ」個体のみ表示
     const beginnerBadgeHtml = item.beginner
       ? '<span class="craft-card__pill">初心者おすすめ</span>'
@@ -78,14 +85,12 @@ window.PSD_COMPONENTS = (() => {
     return `
       <article
         class="craft-card"
-        tabindex="0"
-        role="button"
         data-discus-id="${escapeHtml(item.id)}"
         data-reveal
         style="--reveal-delay: ${delay}s;"
       >
         ${beginnerBadgeHtml}
-        <div class="craft-card__media">
+        <div class="craft-card__media" data-open-detail="${escapeHtml(item.id)}">
           <img
             src="${safeImageUrl(item.image)}"
             alt="${escapeHtml(item.name)}（${escapeHtml(item.enName)}）"
@@ -94,33 +99,36 @@ window.PSD_COMPONENTS = (() => {
           >
         </div>
         <div class="craft-card__body">
-          <span class="craft-card__no">No.${escapeHtml(item.no)} / ${escapeHtml(item.categoryLabel)}</span>
-          <h3 class="craft-card__name">${escapeHtml(item.name)}</h3>
-          <p class="craft-card__en">${escapeHtml(item.enName)}</p>
-          <p class="craft-card__catch">${escapeHtml(item.catch)}</p>
+          <div class="craft-card__info" data-open-detail="${escapeHtml(item.id)}">
+            <span class="craft-card__no">No.${escapeHtml(item.no)} / ${escapeHtml(item.categoryLabel)}</span>
+            <h3 class="craft-card__name">${escapeHtml(item.name)}</h3>
+            <p class="craft-card__en">${escapeHtml(item.enName)}</p>
+            <p class="craft-card__catch">${escapeHtml(item.catch)}</p>
+          </div>
           <p class="craft-card__price">${escapeHtml(item.price)} <small class="craft-card__size">/ ${escapeHtml(item.size)}</small></p>
+          <div class="craft-card__actions">
+            <button class="card-detail-btn" type="button" data-open-detail="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)} の詳細を見る">
+              <span>詳細</span>
+            </button>
+            <a class="card-buy-btn" href="${escapeHtml(productUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.name)} をオンラインストアで購入する">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span>購入する</span>
+            </a>
+          </div>
         </div>
-        <span class="craft-corner" aria-hidden="true">
-          <i data-lucide="chevron-right"></i>
-        </span>
       </article>
     `;
   }
 
   function bindDiscusCardEvents(container, items, onSelect) {
-    container.querySelectorAll("[data-discus-id]").forEach((card) => {
-      const openHandler = () => {
-        const id = card.getAttribute("data-discus-id");
+    container.querySelectorAll("[data-open-detail]").forEach((trigger) => {
+      const openHandler = (e) => {
+        if (e.target.closest(".card-buy-btn")) return;
+        const id = trigger.getAttribute("data-open-detail");
         const found = items.find((d) => d.id === id);
         if (found) onSelect(found);
       };
-      card.addEventListener("click", openHandler);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openHandler();
-        }
-      });
+      trigger.addEventListener("click", openHandler);
     });
   }
 
@@ -128,14 +136,16 @@ window.PSD_COMPONENTS = (() => {
    * 1A. TOPページ用：人気・初心者おすすめディスカス（代表的な3〜4品種ピックアップ）
    */
   function renderHomePickup(items, options) {
-    const { onSelect, observeElements } = options;
+    const { onSelect, observeElements, shopifyBaseUrl } = options;
     const gridEl = document.getElementById("home-pickup-grid");
     if (!gridEl) return;
 
     const pickups = items.filter((d) => d.pickupHome);
     const displayList = pickups.length ? pickups : items.slice(0, 4);
 
-    gridEl.innerHTML = displayList.map((item, idx) => buildDiscusCardHtml(item, idx)).join("");
+    gridEl.innerHTML = displayList
+      .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl))
+      .join("");
     bindDiscusCardEvents(gridEl, displayList, onSelect);
     refreshIcons();
     if (typeof observeElements === "function") {
@@ -147,7 +157,7 @@ window.PSD_COMPONENTS = (() => {
    * 1B. ラインナップ・図鑑ページ用：全品種一覧（フィルター連動）
    */
   function renderDiscusCatalog(items, options) {
-    const { showFeatured, onSelect, observeElements } = options;
+    const { showFeatured, onSelect, observeElements, shopifyBaseUrl } = options;
     const featuredEl = document.getElementById("discus-featured");
     const gridEl = document.getElementById("discus-grid");
     const countEl = document.getElementById("catalog-count");
@@ -170,11 +180,12 @@ window.PSD_COMPONENTS = (() => {
     let listItems = items;
     if (showFeatured && items.length > 1) {
       const pickup = items.find((d) => d.featured) || items[0];
+      const pickupUrl = buildProductUrl(pickup, shopifyBaseUrl);
       listItems = items.filter((d) => d.id !== pickup.id);
 
       featuredEl.innerHTML = `
-        <article class="featured-craft" tabindex="0" role="button" data-discus-id="${escapeHtml(pickup.id)}" data-reveal>
-          <div class="craft-card__media">
+        <article class="featured-craft" data-discus-id="${escapeHtml(pickup.id)}" data-reveal>
+          <div class="craft-card__media" data-open-detail="${escapeHtml(pickup.id)}">
             <img
               src="${safeImageUrl(pickup.image)}"
               alt="${escapeHtml(pickup.name)}（${escapeHtml(pickup.enName)}）"
@@ -183,30 +194,39 @@ window.PSD_COMPONENTS = (() => {
             >
           </div>
           <div class="featured-craft__body">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="craft-card__no">No.${escapeHtml(pickup.no)}</span>
-              <span style="padding:3px 11px;border-radius:999px;background:var(--brand-gold);border:1.5px solid var(--ink-primary);font-size:0.78rem;font-weight:700;">PICK UP / 初心者おすすめ</span>
-            </div>
-            <div>
+            <div class="craft-card__info" data-open-detail="${escapeHtml(pickup.id)}">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="craft-card__no">No.${escapeHtml(pickup.no)}</span>
+                <span style="padding:3px 11px;border-radius:999px;background:var(--brand-gold);border:1.5px solid var(--ink-primary);font-size:0.78rem;font-weight:700;">PICK UP / 初心者おすすめ</span>
+              </div>
               <h3 class="craft-card__name" style="font-size: 1.48rem;">${escapeHtml(pickup.name)}</h3>
               <p class="craft-card__en">${escapeHtml(pickup.enName)} / ${escapeHtml(pickup.categoryLabel)}</p>
+              <p class="craft-card__catch" style="font-size: 0.93rem;">${escapeHtml(pickup.description)}</p>
+              <p class="hand-note" style="color: var(--brand-green); margin-top: 8px;">「${escapeHtml(pickup.anacharisNote)}」</p>
             </div>
-            <p class="craft-card__catch" style="font-size: 0.93rem;">${escapeHtml(pickup.description)}</p>
-            <p class="hand-note" style="color: var(--brand-green);">「${escapeHtml(pickup.anacharisNote)}」</p>
             <p class="craft-card__price" style="font-size: 1.2rem;">
               ${escapeHtml(pickup.price)} <small class="craft-card__size">/ ${escapeHtml(pickup.size)}</small>
             </p>
+            <div class="craft-card__actions craft-card__actions--featured">
+              <button class="card-detail-btn" type="button" data-open-detail="${escapeHtml(pickup.id)}">
+                <span>詳細を見る</span>
+              </button>
+              <a class="card-buy-btn" href="${escapeHtml(pickupUrl)}" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="shopping-bag" aria-hidden="true"></i>
+                <span>オンラインストアで購入</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
-          <span class="craft-corner" aria-hidden="true">
-            <i data-lucide="chevron-right"></i>
-          </span>
         </article>
       `;
     } else {
       featuredEl.innerHTML = "";
     }
 
-    gridEl.innerHTML = listItems.map((item, idx) => buildDiscusCardHtml(item, idx)).join("");
+    gridEl.innerHTML = listItems
+      .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl))
+      .join("");
 
     const catalogRoot = document.getElementById("discus") || document;
     bindDiscusCardEvents(catalogRoot, items, onSelect);

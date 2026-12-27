@@ -1349,7 +1349,6 @@ p {
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 38px;
-  cursor: pointer;
   transition: transform 0.25s var(--ease-calm), box-shadow 0.25s ease;
 }
 
@@ -1358,14 +1357,14 @@ p {
 }
 
 .featured-craft__body {
-  padding: 22px 22px 32px;
+  padding: 22px 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 10px;
 }
 
-/* よなよなの里風 2px黒枠＋右上重なりイエロータグ＋右下四分円>コーナー */
+/* よなよなの里風 2px黒枠＋右上重なりイエロータグ＋下部アクションボタン */
 .craft-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1379,9 +1378,13 @@ p {
   background-color: #FFFFFF;
   border: var(--border-craft);
   border-radius: 12px;
-  cursor: pointer;
   text-align: left;
   transition: transform 0.25s var(--ease-calm), box-shadow 0.25s ease;
+}
+
+.craft-card__media[data-open-detail],
+.craft-card__info[data-open-detail] {
+  cursor: pointer;
 }
 
 .craft-card:hover {
@@ -1424,7 +1427,7 @@ p {
 }
 
 .craft-card__body {
-  padding: 16px 18px 26px;
+  padding: 16px 16px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1464,6 +1467,76 @@ p {
   font-size: 1.0625rem;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
+}
+
+/* カード直結アクション（1タップ即購入＋詳細確認） */
+.craft-card__actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-hairline);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.craft-card__actions--featured {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.card-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-primary);
+  background-color: #FFFFFF;
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-detail-btn:hover {
+  background-color: var(--bg-navy);
+  color: #FFFFFF;
+}
+
+.card-buy-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-primary);
+  background-color: var(--brand-gold);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-calm), box-shadow 0.2s ease;
+}
+
+.card-buy-btn:hover {
+  background-color: var(--brand-gold-soft);
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 6px 14px -8px rgba(15, 35, 50, 0.45);
+}
+
+.card-buy-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 /* よなよなの里の象徴：右下四分円の黒コーナー＋白矢印 */
@@ -3425,6 +3498,12 @@ p {
     aspect-ratio: auto;
   }
 
+  .craft-card__actions--featured {
+    flex-direction: row;
+    align-items: center;
+    max-width: 460px;
+  }
+
   .craft-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 32px 24px;
@@ -3588,11 +3667,21 @@ p {
   }
 
   .pickup-grid .craft-card__body {
-    padding: 14px 15px 24px;
+    padding: 14px 14px 16px;
   }
 
   .pickup-grid .craft-card__name {
     font-size: 1.04rem;
+  }
+
+  .pickup-grid .card-detail-btn {
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .pickup-grid .card-buy-btn {
+    padding: 0 10px;
+    font-size: 0.8rem;
   }
 
   .craft-banner-grid {

@@ -172,7 +172,8 @@ document.addEventListener("DOMContentLoaded", () => {
   ui.renderDiscusRibbon(config.discusList, openDiscusModal);
   ui.renderHomePickup(config.discusList, {
     observeElements,
-    onSelect: openDiscusModal
+    onSelect: openDiscusModal,
+    shopifyBaseUrl: config.links.shopifyStore
   });
 
   /* 6. 図鑑ページ専用：全品種一覧＆フィルター制御 */
@@ -191,7 +192,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ui.renderDiscusCatalog(filtered, {
         showFeatured: activeCategory === "all" && !beginnerOnly,
         observeElements,
-        onSelect: openDiscusModal
+        onSelect: openDiscusModal,
+        shopifyBaseUrl: config.links.shopifyStore
       });
     }
 
