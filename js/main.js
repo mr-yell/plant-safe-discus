@@ -10,12 +10,6 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* iframe内（mobile-preview.html等）では左下切替ボタンを自動で隠す */
-  const viewSwitchFab = document.getElementById("view-switch-fab");
-  if (viewSwitchFab && window.self !== window.top) {
-    viewSwitchFab.classList.add("is-hidden");
-  }
-
   /* ------------------------------------------------------------------------
    * 0. 右上メニュー＆スライドドロワー（最優先で確実にバインド）
    * ------------------------------------------------------------------------ */
@@ -213,9 +207,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateDiscusView();
 
-  /* 6. YouTube・読み物・コミュニティ＆法務モーダル */
+  /* 6. YouTube・読み物・コミュニティ・FAQ＆法務モーダル */
   ui.renderYouTubeSection(config.youtubeVideos, config.links.youtubeChannel);
   ui.renderCommunitySection(config.journalPosts, config.communitySnapshots);
+  ui.renderFaqSection(config.faqList);
 
   document.querySelectorAll("[data-legal]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -306,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 8. 水の波紋マイクロインタラクション（主要ボタン押下時） */
   if (!prefersReducedMotion) {
-    document.querySelectorAll(".wave-btn, .btn, .hero-tile-btn").forEach((btn) => {
+    document.querySelectorAll(".wave-btn, .btn, .hero-sub-cta").forEach((btn) => {
       btn.style.position = "relative";
       btn.style.overflow = "hidden";
       btn.addEventListener("pointerdown", (e) => {

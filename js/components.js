@@ -132,7 +132,10 @@ window.PSD_COMPONENTS = (() => {
     gridEl.innerHTML = listItems
       .map((item, idx) => {
         const delay = (idx * 0.06).toFixed(2);
-        const pillText = item.beginner ? "初心者おすすめ" : item.categoryLabel;
+        // 右上オレンジバッジは「初心者おすすめ」の個体だけに表示（本文カテゴリー表記との重複を解消）
+        const beginnerBadgeHtml = item.beginner
+          ? '<span class="craft-card__pill">初心者おすすめ</span>'
+          : "";
         return `
           <article
             class="craft-card"
@@ -142,7 +145,7 @@ window.PSD_COMPONENTS = (() => {
             data-reveal
             style="--reveal-delay: ${delay}s;"
           >
-            <span class="craft-card__pill">${escapeHtml(pillText)}</span>
+            ${beginnerBadgeHtml}
             <div class="craft-card__media">
               <img
                 src="${safeImageUrl(item.image)}"
@@ -262,9 +265,8 @@ window.PSD_COMPONENTS = (() => {
     gridEl.innerHTML = videos
       .map((video, idx) => {
         const delay = (idx * 0.08).toFixed(2);
-        const featuredClass = video.featured ? "yt-card--featured" : "";
         return `
-          <article class="yt-card ${featuredClass}" data-reveal style="--reveal-delay: ${delay}s;">
+          <article class="yt-card" data-reveal style="--reveal-delay: ${delay}s;">
             <div class="yt-thumb" data-yt-card="${escapeHtml(video.id)}" role="button" tabindex="0" aria-label="${escapeHtml(video.title)} を再生・視聴する">
               <img
                 src="${safeImageUrl(video.thumbnail)}"
@@ -334,16 +336,13 @@ window.PSD_COMPONENTS = (() => {
       journalEl.innerHTML = posts
         .map(
           (post) => `
-            <article class="journal-card">
+            <article class="journal-card journal-card--upcoming" aria-disabled="true">
               <div class="journal-card__meta">
                 <span class="journal-card__cat">${escapeHtml(post.category)}</span>
                 <span class="journal-card__date">${escapeHtml(post.date)}</span>
               </div>
               <h4 class="journal-card__title">${escapeHtml(post.title)}</h4>
               <p class="journal-card__excerpt">${escapeHtml(post.excerpt)}</p>
-              <span class="craft-corner" aria-hidden="true">
-                <i data-lucide="chevron-right"></i>
-              </span>
             </article>
           `
         )
@@ -380,7 +379,39 @@ window.PSD_COMPONENTS = (() => {
   }
 
   /**
-   * 5. 特商法表記・プライバシーポリシーモーダル
+   * 5. よくある質問（FAQ）アコーディオン描画
+   * ※config.js の faqList から自動生成（後から文言・項目の追加差し替えが容易）
+   */
+  function renderFaqSection(faqItems) {
+    const listEl = document.getElementById("faq-list");
+    if (!listEl || !Array.isArray(faqItems)) return;
+
+    listEl.innerHTML = faqItems
+      .map(
+        (item, idx) => `
+          <details class="faq-item" ${idx === 0 ? "open" : ""}>
+            <summary class="faq-question">
+              <span class="faq-q-mark" aria-hidden="true">Q</span>
+              <span class="faq-q-text">${escapeHtml(item.question)}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19" class="faq-plus-v"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <span class="faq-a-mark" aria-hidden="true">A</span>
+              <p>${escapeHtml(item.answer)}</p>
+            </div>
+          </details>
+        `
+      )
+      .join("");
+  }
+
+  /**
+   * 6. 特商法表記・プライバシーポリシーモーダル
    */
   function buildLegalModalHtml(type, brand) {
     if (type === "tokushoho") {
@@ -409,6 +440,7 @@ window.PSD_COMPONENTS = (() => {
     buildDiscusModalHtml,
     renderYouTubeSection,
     renderCommunitySection,
+    renderFaqSection,
     buildLegalModalHtml,
     refreshIcons
   };

@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/reset.css?v=12">
-  <link rel="stylesheet" href="./css/style.css?v=12">
-  <link rel="stylesheet" href="./css/motion.css?v=12">
+  <link rel="stylesheet" href="./css/reset.css?v=13">
+  <link rel="stylesheet" href="./css/style.css?v=13">
+  <link rel="stylesheet" href="./css/motion.css?v=13">
 </head>
 <body>
   <!-- ======================================================================
@@ -139,7 +139,7 @@
         <nav class="header-nav" aria-label="メインナビゲーション">
           <a class="header-nav__link" href="#discus">
             <i data-lucide="fish" aria-hidden="true"></i>
-            <span>お迎えする</span>
+            <span>ディスカス図鑑</span>
           </a>
           <a class="header-nav__link" href="#game">
             <i data-lucide="gamepad-2" aria-hidden="true"></i>
@@ -148,6 +148,10 @@
           <a class="header-nav__link" href="#youtube">
             <i data-lucide="play-circle" aria-hidden="true"></i>
             <span>YouTube水族館</span>
+          </a>
+          <a class="header-nav__link" href="#faq">
+            <i data-lucide="help-circle" aria-hidden="true"></i>
+            <span>よくある質問</span>
           </a>
           <a class="header-nav__link" href="#b2b">
             <i data-lucide="building-2" aria-hidden="true"></i>
@@ -196,17 +200,8 @@
   <!-- 右端追従タブ（PCのみ） -->
   <a class="side-sticky-tab" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer" aria-label="オンラインストアを見る">
     <span class="side-sticky-tab__badge">公式通販</span>
-    <span class="side-sticky-tab__label">ディスカス<br>お迎え ▶</span>
+    <span class="side-sticky-tab__label">オンライン<br>ストア ▶</span>
     <img src="./images/Image%2012.jpeg" alt="" loading="lazy" decoding="async">
-  </a>
-
-  <!-- PC提案用：ワンクリックでスマホ表示プレビューへ切替（スマホ実機・iframe内では自動非表示） -->
-  <a class="view-switch-fab" id="view-switch-fab" href="./mobile-preview.html" aria-label="スマホ表示プレビューに切り替え">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
-      <line x1="12" y1="18" x2="12.01" y2="18"></line>
-    </svg>
-    <span>スマホ表示に切替</span>
   </a>
 
   <!-- スライドメニュー背景オーバーレイ（クリックで閉じる） -->
@@ -242,6 +237,9 @@
         </a>
         <a class="mobile-drawer__link" href="#community">
           <span class="mobile-drawer__link-left"><i data-lucide="book-open" aria-hidden="true"></i><span>読み物・みんなの広場</span></span><span>→</span>
+        </a>
+        <a class="mobile-drawer__link" href="#faq">
+          <span class="mobile-drawer__link-left"><i data-lucide="help-circle" aria-hidden="true"></i><span>よくある質問</span></span><span>→</span>
         </a>
         <a class="mobile-drawer__link" href="#b2b">
           <span class="mobile-drawer__link-left"><i data-lucide="building-2" aria-hidden="true"></i><span>法人・業者様へ</span></span><span>→</span>
@@ -318,23 +316,18 @@
         </div>
 
         <div class="hero-bottom">
-          <!-- 左下：波打つオレンジメインCTA（アイコン付）＋半透明クイックタイル -->
+          <!-- 左下：メインCTA（オンラインストア）＋ サブCTA（無料でゲーム体験）の2つに整理 -->
           <div class="hero-actions">
             <a class="wave-btn" data-link="shopifyStore" href="#discus" target="_blank" rel="noopener noreferrer">
               <i data-lucide="shopping-bag" aria-hidden="true"></i>
-              <span>ディスカスをのぞいてみる</span>
+              <span>オンラインストアを見る</span>
               <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
             </a>
-            <div class="hero-quick-row">
-              <a class="hero-tile-btn" href="#game">
-                <i data-lucide="gamepad-2" aria-hidden="true"></i>
-                <span>無料でゲーム体験</span>
-              </a>
-              <a class="hero-tile-btn" href="#discus">
-                <i data-lucide="fish" aria-hidden="true"></i>
-                <span>ディスカス図鑑</span>
-              </a>
-            </div>
+            <a class="hero-sub-cta" href="#game">
+              <i data-lucide="gamepad-2" aria-hidden="true"></i>
+              <span>無料でゲーム体験</span>
+              <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+            </a>
           </div>
 
           <!-- 右下：正面から見た180cm上部アナカリス濾過＆中央流木ディスカス水槽カード -->
@@ -568,12 +561,6 @@
          4. ディスカス販売エリア（品種数固定なし・アイコン付オレンジ波ボタン）
          ==================================================================== -->
     <section class="section section--white" id="discus">
-      <div class="water-ambient" aria-hidden="true">
-        <svg class="bg-anacharis anacharis-sway" style="right: 1.5%; width: 74px; --sway-dur: 8.5s; --sway-delay: -1s;" viewBox="0 0 84 220">
-          <use href="#anacharis-silhouette"></use>
-        </svg>
-      </div>
-
       <div class="container">
         <header class="yona-head" data-reveal>
           <div class="yona-head__top">
@@ -831,60 +818,85 @@
     </section>
 
     <!-- ====================================================================
-         7. コミュニティ・読み物（淡い水色の角丸セクション・ディスカス＆水草背景）
+         7. コミュニティ・読み物（Coming Soon：誤タップ防止＆コンパクトな予告表示）
          ==================================================================== -->
-    <section class="section water-rounded-band" id="community">
-      <div class="water-ambient" aria-hidden="true">
-        <svg class="swim-fish swim-fish--right" style="top: 10%; width: 82px; --fish-dur: 36s; --fish-delay: -10s; --fish-op: 0.14;" viewBox="0 0 128 118" fill="currentColor">
-          <use href="#discus-silhouette"></use>
-        </svg>
-        <svg class="bg-anacharis anacharis-sway" style="left: 2%; width: 66px; --sway-dur: 8s; --sway-delay: -2s;" viewBox="0 0 84 220">
-          <use href="#anacharis-silhouette"></use>
-        </svg>
-      </div>
+    <div class="community-outer">
+      <section class="section water-rounded-band section--compact" id="community">
+        <div class="container">
+          <header class="yona-head yona-head--compact" data-reveal>
+            <div class="yona-head__top">
+              <h2 class="yona-head__title">読み物・みんなの広場</h2>
+              <span class="yona-head__en">COMING SOON</span>
+            </div>
+            <p class="yona-head__lead-body" style="margin-top: 10px; max-width: 680px;">
+              日々の飼育に役立つコラムと、自慢のディスカスを写真でシェアし合える交流広場を順次オープン予定です。
+            </p>
+          </header>
 
+          <div class="community-layout">
+            <div data-reveal>
+              <div class="sub-bar">
+                <h3 class="sub-bar__title">飼育ジャーナル（よみもの）</h3>
+                <span class="sub-bar__badge">準備中</span>
+              </div>
+              <div class="journal-stack" id="journal-list"></div>
+            </div>
+
+            <div data-reveal style="--reveal-delay: 0.08s;">
+              <div class="sub-bar">
+                <h3 class="sub-bar__title">みんなのディスカス広場</h3>
+                <span class="sub-bar__badge">準備中</span>
+              </div>
+              <div class="polaroid-stack" id="community-gallery"></div>
+              <p class="cloud-note">
+                <i data-lucide="camera" aria-hidden="true"></i>
+                <span>お迎えしたディスカスの写真や成長記録を、飼育者同士でシェアできる広場を準備しています。</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         7B. よくある質問（FAQ）・安心の発送と飼育ポイント
+         ==================================================================== -->
+    <section class="section section--white" id="faq">
       <div class="container">
         <header class="yona-head" data-reveal>
           <div class="yona-head__top">
-            <h2 class="yona-head__title">読み物・みんなの広場</h2>
-            <span class="yona-head__en">COLUMN &amp; COMMUNITY</span>
+            <h2 class="yona-head__title">よくある質問・安心の発送と飼育ポイント</h2>
+            <span class="yona-head__en">FAQ</span>
           </div>
           <div class="yona-head__split">
             <p class="yona-head__lead-strong">
-              お迎えしたあともずっと楽しい、<br>飼育コラムと愛好家コミュニティ。
+              お迎え前の気がかりを、<br>ひとつずつ丁寧に解消します。
             </p>
             <p class="yona-head__lead-body">
-              日々の飼育に役立つ読み物と、自慢のディスカスを写真でシェアし合える交流広場を順次オープン予定です。
+              季節ごとの梱包・死着保証から、必要な設備や購入の流れまで、初めての方からよくいただくご質問をまとめました。
             </p>
           </div>
         </header>
 
-        <div class="community-layout">
-          <div data-reveal>
-            <div class="sub-bar">
-              <h3 class="sub-bar__title">飼育ジャーナル（よみもの）</h3>
-              <span class="sub-bar__badge">COMING SOON</span>
-            </div>
-            <div class="journal-stack" id="journal-list"></div>
-          </div>
+        <!-- アコーディオンFAQ（js/config.js の faqList から自動描画） -->
+        <div class="faq-list" id="faq-list" data-reveal></div>
 
-          <div data-reveal style="--reveal-delay: 0.1s;">
-            <div class="sub-bar">
-              <h3 class="sub-bar__title">みんなのディスカス広場</h3>
-              <span class="sub-bar__badge">SNS SHARE</span>
-            </div>
-            <div class="polaroid-stack" id="community-gallery"></div>
-            <p class="cloud-note">
-              <i data-lucide="camera" aria-hidden="true"></i>
-              <span>お迎えしたディスカスの写真や成長記録を、飼育者同士で気軽にシェアできる広場を準備しています。</span>
-            </p>
-          </div>
+        <!-- 個人のお客さん向け：購入前のご相談（控えめ配置） -->
+        <div class="faq-consult-box" data-reveal>
+          <p class="faq-consult-box__text">
+            「この水槽サイズで飼える？」「最初に選ぶならどの品種？」など、お迎え前の疑問も気軽にご相談ください。
+          </p>
+          <a class="btn btn--outline-dark" data-link="contactForm" href="#faq" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-square" aria-hidden="true"></i>
+            <span>購入前のご相談・お問い合わせ</span>
+            <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 水色 → 濃紺の2層たゆたう大波 -->
-    <div class="wave-divider" style="background-color: var(--bg-water);" aria-hidden="true">
+    <!-- 白 → 濃紺の2層たゆたう大波 -->
+    <div class="wave-divider" style="background-color: var(--bg-white);" aria-hidden="true">
       <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
         <path class="wave-layer--back" d="M0,34 C380,6 760,64 1140,24 C1290,10 1390,26 1440,34 L1440,70 L0,70 Z" fill="rgba(13, 37, 63, 0.25)"></path>
         <path class="wave-layer--front" d="M0,26 C360,72 780,-4 1140,40 C1290,56 1380,40 1440,30 L1440,70 L0,70 Z" fill="#0D253F"></path>
@@ -986,7 +998,7 @@
           <ul class="footer-col__list">
             <li><a class="footer-col__link" href="#game">飼育体験アプリ</a></li>
             <li><a class="footer-col__link" href="#youtube">YouTube水族館</a></li>
-            <li><a class="footer-col__link" href="#community">読み物・みんなの広場</a></li>
+            <li><a class="footer-col__link" href="#faq">よくある質問</a></li>
             <li><a class="footer-col__link" href="#b2b">法人・業者様へ</a></li>
           </ul>
         </div>
@@ -1046,9 +1058,9 @@
   </div>
 
   <!-- 自分のスクリプトを先に読み込み（外部CDNに依存せずメニュー等を即座に有効化） -->
-  <script defer src="./js/config.js?v=12"></script>
-  <script defer src="./js/components.js?v=12"></script>
-  <script defer src="./js/main.js?v=12"></script>
+  <script defer src="./js/config.js?v=13"></script>
+  <script defer src="./js/components.js?v=13"></script>
+  <script defer src="./js/main.js?v=13"></script>
   <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
 </body>
 </html>
