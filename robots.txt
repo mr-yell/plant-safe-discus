@@ -1,0 +1,9 @@
+# Plant Safe Discus — クローラー制御
+# ※独自ドメインが確定したら、下の Sitemap URL の https://example.com を本番ドメインへ差し替えてください。
+
+User-agent: *
+Allow: /
+Disallow: /store.html
+Disallow: /coming-soon.html
+
+Sitemap: https://example.com/sitemap.xml

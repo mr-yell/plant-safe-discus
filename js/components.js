@@ -84,12 +84,17 @@ window.PSD_COMPONENTS = (() => {
     return isExternalUrl(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
   }
 
+  function buildDiscusAlt(item) {
+    return `${item.name}のディスカス（${item.categoryLabel}・${item.enName}）`;
+  }
+
   /**
    * カードHTML生成（TOPピックアップ・図鑑ページ共通：1タップ即購入＋詳細導線）
    */
-  function buildDiscusCardHtml(item, idx, shopifyBaseUrl, badgeMode = "default") {
+  function buildDiscusCardHtml(item, idx, shopifyBaseUrl, badgeMode = "default", headingTag = "h3") {
     const delay = (idx * 0.05).toFixed(2);
     const productUrl = buildProductUrl(item, shopifyBaseUrl);
+    const hTag = headingTag === "h4" ? "h4" : "h3";
     let badgeHtml = "";
     if (badgeMode === "owner" || (badgeMode === "default" && item.ownerPick)) {
       badgeHtml = '<span class="craft-card__pill craft-card__pill--owner">オーナー推し</span>';
@@ -109,7 +114,7 @@ window.PSD_COMPONENTS = (() => {
         <div class="craft-card__media" data-open-detail="${escapeHtml(item.id)}">
           <img
             src="${safeImageUrl(item.image)}"
-            alt="${escapeHtml(item.name)}（${escapeHtml(item.enName)}）"
+            alt="${escapeHtml(buildDiscusAlt(item))}"
             loading="lazy"
             decoding="async"
           >
@@ -117,7 +122,7 @@ window.PSD_COMPONENTS = (() => {
         <div class="craft-card__body">
           <div class="craft-card__info" data-open-detail="${escapeHtml(item.id)}">
             <span class="craft-card__no">No.${escapeHtml(item.no)} / ${escapeHtml(item.categoryLabel)}</span>
-            <h3 class="craft-card__name">${escapeHtml(item.name)}</h3>
+            <${hTag} class="craft-card__name">${escapeHtml(item.name)}</${hTag}>
             <p class="craft-card__en">${escapeHtml(item.enName)}</p>
             <p class="craft-card__catch">${escapeHtml(item.catch)}</p>
           </div>
@@ -162,7 +167,7 @@ window.PSD_COMPONENTS = (() => {
 
     if (beginnerEl) {
       beginnerEl.innerHTML = beginnerList
-        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "beginner"))
+        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "beginner", "h4"))
         .join("");
       bindDiscusCardEvents(beginnerEl, beginnerList, onSelect);
       if (typeof observeElements === "function") {
@@ -172,7 +177,7 @@ window.PSD_COMPONENTS = (() => {
 
     if (ownerEl) {
       ownerEl.innerHTML = ownerList
-        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "owner"))
+        .map((item, idx) => buildDiscusCardHtml(item, idx, shopifyBaseUrl, "owner", "h4"))
         .join("");
       bindDiscusCardEvents(ownerEl, ownerList, onSelect);
       if (typeof observeElements === "function") {
@@ -218,7 +223,7 @@ window.PSD_COMPONENTS = (() => {
           <div class="craft-card__media" data-open-detail="${escapeHtml(pickup.id)}">
             <img
               src="${safeImageUrl(pickup.image)}"
-              alt="${escapeHtml(pickup.name)}（${escapeHtml(pickup.enName)}）"
+              alt="${escapeHtml(buildDiscusAlt(pickup))}"
               loading="lazy"
               decoding="async"
             >
@@ -277,7 +282,7 @@ window.PSD_COMPONENTS = (() => {
         <div class="modal-detail__media">
           <img
             src="${safeImageUrl(item.image)}"
-            alt="${escapeHtml(item.name)}"
+            alt="${escapeHtml(buildDiscusAlt(item))}"
             decoding="async"
           >
         </div>
@@ -511,7 +516,7 @@ window.PSD_COMPONENTS = (() => {
     slot.hidden = false;
     slot.innerHTML = `
       <div class="coming-selected-card">
-        <img src="${safeImageUrl(found.image)}" alt="${escapeHtml(found.name)}" decoding="async">
+        <img src="${safeImageUrl(found.image)}" alt="${escapeHtml(buildDiscusAlt(found))}" loading="lazy" decoding="async">
         <div class="coming-selected-card__body">
           <span class="coming-selected-card__label">ご検討中の品種（オープン後にお迎えいただけます）</span>
           <p class="coming-selected-card__name">${escapeHtml(found.name)} <small>${escapeHtml(found.enName)}</small></p>

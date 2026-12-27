@@ -12,8 +12,10 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 ├── index.html          # TOPページ（ファーストビュー・3つの理由・人気ピックアップ・FAQ・ゲーム・YouTube・法人導線）
 ├── catalog.html        # ラインナップ・ディスカス図鑑ページ（カテゴリー/初心者絞り込み・全品種詳細・発送/死着保証）
 ├── business.html       # 法人・業者様ページ（生体卸売のご案内・ご相談フォーム導線）
-├── store.html          # オンラインストア準備中（Coming Soon）ページ（本番オープン後に外部ストアURLへ差し替え）
-├── coming-soon.html    # フォーム・SNS等の準備中（Coming Soon）共通ページ（本番URL確定後に config.js で差し替え）
+├── store.html          # オンラインストア準備中（Coming Soon）ページ（noindex 設定済み）
+├── coming-soon.html    # フォーム・SNS等の準備中（Coming Soon）共通ページ（noindex 設定済み）
+├── robots.txt          # 検索クローラー設定（本番ドメイン確定後に Sitemap URL を差し替え）
+├── sitemap.xml         # XML サイトマップ（主要3ページを定義・本番ドメイン確定後に差し替え）
 ├── css/
 │   ├── reset.css       # リセットCSS・カラー/フォントトークン定義
 │   ├── style.css       # 3ページ共通レイアウト・レスポンシブスタイル
@@ -81,3 +83,20 @@ python3 -m http.server 8765
    - **Build command**：空欄
    - **Build output directory**：`/`（または空欄）
 4. デプロイ完了後、**Custom domains** から独自ドメインを設定すれば本番公開完了です。
+
+---
+
+## 5. 独自ドメイン確定後の SEO・OGP 差し替え手順
+
+公開ドメインが確定したら、以下の **5 ファイル内にある `https://example.com`** を本番ドメイン（例：`https://plantsafediscus.com`、末尾スラッシュなし）へ一括置換してください。
+
+- `index.html`（`canonical` / `og:url` / `og:image` / `twitter:image` / JSON-LD 構造化データ）
+- `catalog.html`（`canonical` / `og:url` / `og:image` / `twitter:image`）
+- `business.html`（`canonical` / `og:url` / `og:image` / `twitter:image`）
+- `robots.txt`（`Sitemap:` 行）
+- `sitemap.xml`（各 `<loc>`）
+
+### 公開後の仕上げ（手動）
+1. **Google サーチコンソール**（https://search.google.com/search-console）に本番ドメインを登録（所有権確認）します。
+2. 左メニューの「サイトマップ」から `sitemap.xml` を送信します。
+3. YouTube 概要欄・X・LINE などで URL を共有し、OGP サムネイルとタイトルが意図通り表示されることを確認します。
