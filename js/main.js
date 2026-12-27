@@ -47,24 +47,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-   * 1. オレンジ波打つボタン（.wave-btn）へ2層スライディング波SVGを注入
+   * 1. 主要CTAボタン（全面オレンジ統一のため波SVG注入は無効化）
    * ------------------------------------------------------------------------ */
-  function hydrateWaveButtons(root = document) {
-    root.querySelectorAll(".wave-btn").forEach((btn) => {
-      if (btn.querySelector(".wave-btn__liquid")) return;
-      const liquid = document.createElement("span");
-      liquid.className = "wave-btn__liquid";
-      liquid.setAttribute("aria-hidden", "true");
-      liquid.innerHTML = `
-        <svg class="wave-btn__svg wave-btn__svg--back" viewBox="0 0 600 72" preserveAspectRatio="none">
-          <path d="M0,26 Q75,8 150,26 T300,26 T450,26 T600,26 L600,72 L0,72 Z" fill="#F9B86B"></path>
-        </svg>
-        <svg class="wave-btn__svg wave-btn__svg--front" viewBox="0 0 600 72" preserveAspectRatio="none">
-          <path d="M0,22 Q75,38 150,22 T300,22 T450,22 T600,22 L600,72 L0,72 Z" fill="#F19E3E"></path>
-        </svg>
-      `;
-      btn.insertBefore(liquid, btn.firstChild);
-    });
+  function hydrateWaveButtons() {
+    // 全面オレンジのベタ塗りボタンへ統一済み
   }
 
   hydrateWaveButtons();

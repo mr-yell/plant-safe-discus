@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/reset.css?v=24">
-  <link rel="stylesheet" href="./css/style.css?v=24">
-  <link rel="stylesheet" href="./css/motion.css?v=24">
+  <link rel="stylesheet" href="./css/reset.css?v=25">
+  <link rel="stylesheet" href="./css/style.css?v=25">
+  <link rel="stylesheet" href="./css/motion.css?v=25">
 </head>
 <body data-page="home">
   <!-- 共通SVG定義（実ディスカス写真準拠の背ビレ・尻ビレ・扇型尾ビレ・長い腹ビレシルエット） -->
@@ -331,7 +331,7 @@
                 src="./images/youtube-channel-icon.png"
                 alt="YouTube水族館 チャンネルアイコン"
               >
-              <span class="hero-channel-card__fg" style="display:block;">
+              <span class="hero-channel-card__fg hero-channel-card__text">
                 <span class="hero-channel-card__top">
                   <span class="yt-red-pill">
                     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="5,3 13,8 5,13"></polygon></svg>
@@ -339,8 +339,8 @@
                   </span>
                   <span class="hero-channel-card__handle">@youtube水族館</span>
                 </span>
-                <span class="hero-channel-card__name" style="display:block;">YouTube水族館</span>
-                <span class="hero-channel-card__note" style="display:block;">普段の飼育や水槽管理を発信中</span>
+                <span class="hero-channel-card__name">YouTube水族館</span>
+                <span class="hero-channel-card__note">普段の飼育や水槽管理を発信中</span>
               </span>
             </span>
           </a>
@@ -562,6 +562,15 @@
 
         <!-- アコーディオンFAQ（js/config.js の faqList から自動描画） -->
         <div class="faq-list" id="faq-list" data-reveal></div>
+
+        <!-- 個人のお客様向け：控えめな相談・お問い合わせリンク -->
+        <div class="faq-sub-link-wrap" data-reveal>
+          <a class="faq-sub-link" data-link="contactForm" href="#faq" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-square" aria-hidden="true"></i>
+            <span>その他、購入前のご相談・お問い合わせはこちら</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -869,9 +878,9 @@
     </div>
   </div>
 
-  <script defer src="./js/config.js?v=24"></script>
-  <script defer src="./js/components.js?v=24"></script>
-  <script defer src="./js/main.js?v=24"></script>
+  <script defer src="./js/config.js?v=25"></script>
+  <script defer src="./js/components.js?v=25"></script>
+  <script defer src="./js/main.js?v=25"></script>
   <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
 </body>
 </html>

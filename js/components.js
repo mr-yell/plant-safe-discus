@@ -78,10 +78,10 @@ window.PSD_COMPONENTS = (() => {
     const delay = (idx * 0.05).toFixed(2);
     const productUrl = buildProductUrl(item, shopifyBaseUrl);
     let badgeHtml = "";
-    if (badgeMode === "owner") {
+    if (badgeMode === "owner" || (badgeMode === "default" && item.ownerPick)) {
       badgeHtml = '<span class="craft-card__pill craft-card__pill--owner">オーナー推し</span>';
     } else if (item.beginner) {
-      // 通常・図鑑では「初心者おすすめ」個体のみ右上バッジ表示
+      // 厳選した初心者向け代表品種のみオレンジバッジを表示
       badgeHtml = '<span class="craft-card__pill">初心者おすすめ</span>';
     }
 
@@ -274,6 +274,7 @@ window.PSD_COMPONENTS = (() => {
             <span class="craft-card__no">No.${escapeHtml(item.no)}</span>
             <span style="padding:2px 10px;border-radius:999px;background:var(--brand-gold);border:1.5px solid var(--ink-primary);font-size:0.78rem;font-weight:700;">${escapeHtml(item.categoryLabel)}</span>
             ${item.beginner ? '<span style="padding:2px 10px;border-radius:999px;background:var(--bg-water);font-size:0.78rem;font-weight:700;color:var(--brand-green);">初心者おすすめ</span>' : ""}
+            ${item.ownerPick ? '<span style="padding:2px 10px;border-radius:999px;background:var(--bg-navy);font-size:0.78rem;font-weight:700;color:var(--brand-gold);">オーナー推し</span>' : ""}
           </div>
           <div>
             <h3 class="craft-card__name" style="font-size: 1.48rem; margin-top: 0;">${escapeHtml(item.name)}</h3>
