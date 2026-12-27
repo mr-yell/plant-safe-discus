@@ -281,7 +281,7 @@ window.PSD_COMPONENTS = (() => {
             </div>
             <div>
               <p class="modal-spec__label">育成環境</p>
-              <p class="modal-spec__val">上部植物濾過×ベアタンク</p>
+              <p class="modal-spec__val">上部植物濾過 / ベアタンク</p>
             </div>
           </div>
 
