@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/reset.css?v=14">
-  <link rel="stylesheet" href="./css/style.css?v=14">
-  <link rel="stylesheet" href="./css/motion.css?v=14">
+  <link rel="stylesheet" href="./css/reset.css?v=15">
+  <link rel="stylesheet" href="./css/style.css?v=15">
+  <link rel="stylesheet" href="./css/motion.css?v=15">
 </head>
 <body data-page="home">
   <!-- 共通SVG定義（ディスカス・アナカリス・180cm上部濾過槽・中央流木） -->
@@ -334,71 +334,92 @@
     </section>
 
     <!-- ====================================================================
-         2. 選ばれる3つの理由（コンパクトに表示＋水平ディスカス写真リボン）
+         2. 選ばれる3つの理由（濃紺背景＋水中＆カードアニメーション）
          ==================================================================== -->
-    <section class="statement-wrap" id="story">
-      <div class="statement-panel">
-        <div class="container">
-          <header class="yona-head yona-head--compact" data-reveal>
-            <div class="yona-head__top">
-              <h2 class="yona-head__title">選ばれる3つの理由</h2>
-              <span class="yona-head__en">WHY CHOOSE US</span>
-            </div>
-            <p class="yona-head__lead-body" style="margin-top: 10px; max-width: 720px;">
-              「高価で難しそう」というディスカスのハードルを、動画で見える安心感・始めやすい価格・続けやすい飼育スタイルでほどいていきます。
-            </p>
-          </header>
+    <section class="section section--navy section--reasons" id="story">
+      <!-- 水面の光・正方向に泳ぐディスカス・ゆらぐアナカリス・気泡 -->
+      <div class="water-ambient" aria-hidden="true">
+        <div class="water-caustics"></div>
+        <svg class="swim-fish swim-fish--right" style="top: 12%; width: 88px; --fish-dur: 32s; --fish-delay: -6s; --fish-op: 0.16;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="swim-fish swim-fish--left" style="top: 66%; width: 72px; --fish-dur: 38s; --fish-delay: -18s; --fish-op: 0.13;" viewBox="0 0 128 118" fill="currentColor">
+          <use href="#discus-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="left: 1.5%; width: 70px; --sway-dur: 8s; --sway-delay: 0s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <svg class="bg-anacharis anacharis-sway" style="right: 2%; width: 76px; --sway-dur: 9s; --sway-delay: -3s;" viewBox="0 0 84 220">
+          <use href="#anacharis-silhouette"></use>
+        </svg>
+        <span class="water-bubble" style="left: 10%; width: 8px; height: 8px; --b-dur: 10s; --b-delay: 0.8s;"></span>
+        <span class="water-bubble" style="left: 52%; width: 6px; height: 6px; --b-dur: 12s; --b-delay: 2.2s;"></span>
+        <span class="water-bubble" style="left: 90%; width: 10px; height: 10px; --b-dur: 9.5s; --b-delay: 1.5s;"></span>
+      </div>
 
-          <div class="reasons-grid" data-reveal>
-            <article class="reason-card">
-              <div class="reason-card__head">
-                <span class="reason-card__num">01</span>
-                <span class="reason-card__tag">YOUTUBE AQUARIUM</span>
-              </div>
-              <h3 class="reason-card__title">普段の飼育環境まで見える安心感</h3>
-              <p class="reason-card__text">
-                どんな水槽で育ち、どう管理しているのかをYouTube水族館で日々公開。良い点もつまずきやすい点も正直に発信しているため、初めての1匹も安心してお迎えいただけます。
-              </p>
-              <p class="reason-card__meta">顔の見える専門店運営</p>
-            </article>
-
-            <article class="reason-card">
-              <div class="reason-card__head">
-                <span class="reason-card__num">02</span>
-                <span class="reason-card__tag">FAIR PRICE</span>
-              </div>
-              <h3 class="reason-card__title">元気な個体を、始めやすい適正価格で</h3>
-              <p class="reason-card__text">
-                若魚から色と模様が深まる成長こそディスカス飼育の醍醐味。中間コストを抑え、目・ヒレ・体型の整った元気な個体を手の届きやすい価格帯でご用意しています。
-              </p>
-              <p class="reason-card__meta">若魚参考価格 ¥3,980〜</p>
-            </article>
-
-            <article class="reason-card">
-              <div class="reason-card__head">
-                <span class="reason-card__num">03</span>
-                <span class="reason-card__tag">PLANT FILTER</span>
-              </div>
-              <h3 class="reason-card__title">上部アナカリス植物濾過 × ベアタンク</h3>
-              <p class="reason-card__text">
-                上部濾過槽にアナカリスを活用した植物濾過で水質を穏やかに保ち、魚が泳ぐ本体は掃除しやすいベアタンク水槽で管理。日々の手間を抑えながら健康に育てられます。
-              </p>
-              <p class="reason-card__meta">続けやすい水質管理スタイル</p>
-            </article>
+      <div class="container">
+        <header class="yona-head yona-head--compact" data-reveal>
+          <div class="yona-head__top">
+            <h2 class="yona-head__title">選ばれる3つの理由</h2>
+            <span class="yona-head__en">WHY CHOOSE US</span>
           </div>
-        </div>
+          <p class="yona-head__lead-body" style="margin-top: 10px; max-width: 720px;">
+            「高価で難しそう」というディスカスのハードルを、動画で見える安心感・始めやすい価格・続けやすい飼育スタイルでほどいていきます。
+          </p>
+        </header>
 
-        <!-- 水平ディスカス写真リボン（タップで詳細＆購入モーダルへ） -->
-        <div class="ribbon-viewport" aria-label="取り扱いディスカス写真リボン">
-          <div class="ribbon-track" id="discus-ribbon"></div>
+        <div class="reasons-grid">
+          <article class="reason-card" data-reveal style="--reveal-delay: 0s;">
+            <div class="reason-card__head">
+              <span class="reason-card__num">01</span>
+              <span class="reason-card__tag">YOUTUBE AQUARIUM</span>
+            </div>
+            <h3 class="reason-card__title">普段の飼育環境まで見える安心感</h3>
+            <p class="reason-card__text">
+              どんな水槽で育ち、どう管理しているのかをYouTube水族館で日々公開。良い点もつまずきやすい点も正直に発信しているため、初めての1匹も安心してお迎えいただけます。
+            </p>
+            <p class="reason-card__meta">顔の見える専門店運営</p>
+          </article>
+
+          <article class="reason-card" data-reveal style="--reveal-delay: 0.14s;">
+            <div class="reason-card__head">
+              <span class="reason-card__num">02</span>
+              <span class="reason-card__tag">FAIR PRICE</span>
+            </div>
+            <h3 class="reason-card__title">元気な個体を、始めやすい適正価格で</h3>
+            <p class="reason-card__text">
+              若魚から色と模様が深まる成長こそディスカス飼育の醍醐味。中間コストを抑え、目・ヒレ・体型の整った元気な個体を手の届きやすい価格帯でご用意しています。
+            </p>
+            <p class="reason-card__meta">若魚参考価格 ¥3,980〜</p>
+          </article>
+
+          <article class="reason-card" data-reveal style="--reveal-delay: 0.28s;">
+            <div class="reason-card__head">
+              <span class="reason-card__num">03</span>
+              <span class="reason-card__tag">PLANT FILTER</span>
+            </div>
+            <h3 class="reason-card__title">上部アナカリス植物濾過 × ベアタンク</h3>
+            <p class="reason-card__text">
+              上部濾過槽にアナカリスを活用した植物濾過で水質を穏やかに保ち、魚が泳ぐ本体は掃除しやすいベアタンク水槽で管理。日々の手間を抑えながら健康に育てられます。
+            </p>
+            <p class="reason-card__meta">続けやすい水質管理スタイル</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 濃紺（選ばれる3つの理由）→ 純白（おすすめディスカス）の2層たゆたう大波区切り -->
+    <div class="wave-divider" style="background-color: var(--bg-navy);" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer--back" d="M0,30 C340,64 740,2 1140,42 C1290,56 1380,36 1440,26 L1440,70 L0,70 Z" fill="rgba(255, 255, 255, 0.28)"></path>
+        <path class="wave-layer--front" d="M0,42 C320,4 740,66 1120,24 C1280,8 1380,22 1440,34 L1440,70 L0,70 Z" fill="#FFFFFF"></path>
+      </svg>
+    </div>
+
     <!-- ====================================================================
          3. 人気・初心者おすすめのディスカス（代表4品種ピックアップ＋全品種への大CTA）
          ==================================================================== -->
-    <section class="section section--white" id="pickup" style="padding-top: 24px;">
+    <section class="section section--white" id="pickup">
       <div class="container">
         <header class="yona-head" data-reveal>
           <div class="yona-head__top">
@@ -793,9 +814,9 @@
     </div>
   </div>
 
-  <script defer src="./js/config.js?v=14"></script>
-  <script defer src="./js/components.js?v=14"></script>
-  <script defer src="./js/main.js?v=14"></script>
+  <script defer src="./js/config.js?v=15"></script>
+  <script defer src="./js/components.js?v=15"></script>
+  <script defer src="./js/main.js?v=15"></script>
   <script async src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onload="window.PSD_COMPONENTS && window.PSD_COMPONENTS.refreshIcons()"></script>
 </body>
 </html>

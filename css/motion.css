@@ -369,7 +369,49 @@
   will-change: transform;
 }
 
-/* 10. すみだ水族館風の水平ディスカス写真リボン */
+/* 10. 選ばれる3つの理由：段階浮上＆水紋リング＆ホバー躍動（100% GPU transform/opacity） */
+.reason-card[data-reveal] {
+  transform: translate3d(0, 30px, 0) scale(0.97);
+}
+
+.reason-card[data-reveal].is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes reasonRingPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.reason-card.is-visible .reason-card__num::after {
+  animation: reasonRingPulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--reveal-delay, 0s) + 0.5s);
+}
+
+@media (hover: hover) {
+  .reason-card.is-visible:hover {
+    transition-delay: 0s;
+    transform: translate3d(0, -6px, 0);
+    border-color: rgba(241, 158, 62, 0.82);
+    box-shadow: 0 22px 42px -18px rgba(4, 14, 24, 0.72);
+  }
+
+  .reason-card.is-visible:hover .reason-card__num {
+    transform: scale(1.1) rotate(-4deg);
+  }
+}
+
+/* すみだ水族館風の水平ディスカス写真リボン（予備） */
 @keyframes ribbonScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -496,8 +538,14 @@
   .tank-fish-lane--right,
   .tank-fish-lane--left,
   .anacharis-sway,
-  .ribbon-track {
+  .ribbon-track,
+  .reason-card.is-visible .reason-card__num::after {
     animation: none;
+  }
+
+  .reason-card::before {
+    transform: scaleX(1);
+    transition: none;
   }
 
   .water-bubble,
