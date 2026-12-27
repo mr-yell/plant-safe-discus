@@ -30,15 +30,15 @@ window.PSD_CONFIG = {
     // YouTube水族館 公式チャンネル
     youtubeChannel: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0",
     youtubeSubscribe: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?sub_confirmation=1",
-    // 法人・業者様向けお問い合わせフォーム（Googleフォーム等の正式URLへ差し替え）
-    b2bForm: "https://forms.gle/example-plantsafediscus-b2b",
-    // 個人のお客様向けご相談フォーム（Googleフォーム等の正式URLへ差し替え）
-    contactForm: "https://forms.gle/example-plantsafediscus-contact",
+    // 法人・業者様向けお問い合わせフォーム（準備中。正式公開時に GoogleフォームURLへ差し替え）
+    b2bForm: "./coming-soon.html?type=b2b",
+    // 個人のお客様向けご相談・お問い合わせフォーム（準備中。正式公開時にフォームURLへ差し替え）
+    contactForm: "./coming-soon.html?type=contact",
     social: {
       youtube: "https://youtube.com/channel/UCytt6uVj21CMtsf7r18O2Dw?si=SIV1mS9ROfCM_1m0",
-      x: "https://x.com/",
-      instagram: "https://www.instagram.com/",
-      line: "https://line.me/"
+      x: "./coming-soon.html?type=x",
+      instagram: "./coming-soon.html?type=instagram",
+      line: "./coming-soon.html?type=line"
     }
   },
 

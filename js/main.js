@@ -232,6 +232,48 @@ document.addEventListener("DOMContentLoaded", () => {
     ui.renderComingSelectedItem(config.discusList);
   }
 
+  /* 7B. 汎用準備中ページ（coming-soon.html）の種別メッセージ切替 */
+  const comingTitleEl = document.getElementById("coming-page-title");
+  if (comingTitleEl) {
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type") || "";
+    const presets = {
+      b2b: {
+        crumb: "法人・卸売ご相談フォーム（準備中）",
+        title: "法人・卸売のご相談フォームは<br>現在準備中です。",
+        lead: "アクアショップ・小売店様向けの卸売お問い合わせ窓口を準備しています。公開次第、こちらからそのままご相談いただけます。"
+      },
+      contact: {
+        crumb: "お問い合わせ（準備中）",
+        title: "お問い合わせ窓口は<br>現在準備中です。",
+        lead: "個人のお客様向けのお問い合わせフォームを準備しています。よくある質問（FAQ）もあわせてご覧ください。"
+      },
+      x: {
+        crumb: "公式X（準備中）",
+        title: "公式Xアカウントは<br>現在準備中です。",
+        lead: "新着の入荷情報や飼育の日常をお届けする公式Xアカウントを準備しています。最新情報は YouTube水族館 にて発信中です。"
+      },
+      instagram: {
+        crumb: "公式Instagram（準備中）",
+        title: "公式Instagramは<br>現在準備中です。",
+        lead: "ディスカスの写真や水槽の様子をお届けする公式Instagramを準備しています。公開まで YouTube水族館 をお楽しみください。"
+      },
+      line: {
+        crumb: "公式LINE（準備中）",
+        title: "公式LINEは<br>現在準備中です。",
+        lead: "入荷のお知らせなどをお届けする公式LINEアカウントを準備しています。整い次第ご案内いたします。"
+      }
+    };
+    const preset = presets[type];
+    if (preset) {
+      comingTitleEl.innerHTML = preset.title;
+      const leadEl = document.getElementById("coming-page-lead");
+      const crumbEl = document.getElementById("coming-breadcrumb");
+      if (leadEl) leadEl.textContent = preset.lead;
+      if (crumbEl) crumbEl.textContent = preset.crumb;
+    }
+  }
+
   document.querySelectorAll("[data-legal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const type = btn.getAttribute("data-legal");

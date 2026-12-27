@@ -13,6 +13,7 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 ├── catalog.html        # ラインナップ・ディスカス図鑑ページ（カテゴリー/初心者絞り込み・全品種詳細・発送/死着保証）
 ├── business.html       # 法人・業者様ページ（生体卸売のご案内・ご相談フォーム導線）
 ├── store.html          # オンラインストア準備中（Coming Soon）ページ（本番オープン後に外部ストアURLへ差し替え）
+├── coming-soon.html    # フォーム・SNS等の準備中（Coming Soon）共通ページ（本番URL確定後に config.js で差し替え）
 ├── css/
 │   ├── reset.css       # リセットCSS・カラー/フォントトークン定義
 │   ├── style.css       # 3ページ共通レイアウト・レスポンシブスタイル
@@ -36,10 +37,10 @@ YouTube水族館が届けるディスカス専門店 **Plant Safe Discus** の�
 | `links.shopifyStore` | オンラインストアのトップURL（現在は `./store.html` の準備中ページ。正式オープン時に本番ストアURLへ書き換えるだけで全ページ一括切替） |
 | `links.shopifyCollection` | ディスカス商品一覧ページのURL（同上） |
 | `links.gameApp` | 無料3D飼育体験ゲーム『はじめてのディスカス』のURL |
-| `links.contactForm` | 個人のお客様向けご相談・お問い合わせフォームURL（Googleフォーム等） |
-| `links.b2bForm` | 法人・業者様向け（生体卸売）ご相談フォームURL |
+| `links.contactForm` | 個人のお客様向けお問い合わせフォームURL（現在は `./coming-soon.html?type=contact`。正式公開時に差し替え） |
+| `links.b2bForm` | 法人・業者様向け（生体卸売）ご相談フォームURL（現在は `./coming-soon.html?type=b2b`。正式公開時に差し替え） |
 | `links.youtubeChannel` / `youtubeSubscribe` | YouTube水族館 公式チャンネルURL |
-| `links.social.*` | 公式SNS（YouTube / Instagram / X / LINE）のURL |
+| `links.social.*` | 公式SNS（YouTubeは実URL、Instagram / X / LINE は現在準備中ページ。正式公開時に差し替え） |
 | `discusList` | ディスカス品種データ（`homeGroup: "beginner"` / `"owner"` でTOPページの「初心者おすすめ」「オーナー推し」各2品種を指定、品種件数は自動表示、`shopifyPath` で個別商品パスを指定） |
 | `youtubeVideos` | YouTube紹介動画（`pickupHome: true` の先頭2本をTOPページに2列表示） |
 | `faqList` | TOPページの「購入前の安心ガイド（FAQ）」アコーディオン項目 |
